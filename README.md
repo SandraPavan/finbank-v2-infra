@@ -81,7 +81,7 @@ O `compose.yaml` declara `FINBANK_ENVIRONMENT=ISOLATED` para a API: cada instân
 
 Abra `http://127.0.0.1:18080`. O nginx do serviço `web` encaminha só `/api/` para `api:3000`, preservando o `Host` (exigido pelo modo HTTP local), e envia CSP restrita. A web sobe sem a API e mostra indisponibilidade enquanto ela faltar. Nada a acrescentar no `.env`. A porta da API continua disponível para automação.
 
-Jornadas reais no navegador, em projeto descartável (alteram senhas e criam clientes, um código de inscrição e um crédito na turma informada): no `finbank-v2-web`, `npm run test:e2e:stack` com as variáveis `STACK_*` do README dele.
+Jornadas reais no navegador, em projeto descartável (alteram senhas, criam clientes, solicitações, códigos de inscrição e um crédito, e mudam e restauram política e data na turma informada): no `finbank-v2-web`, `npm run test:e2e:stack` com as variáveis `STACK_*` do README dele.
 
 ## Comandos
 
