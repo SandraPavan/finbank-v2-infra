@@ -70,6 +70,7 @@ scripts/admin.sh                                                                
 - **Senha:** digitada duas vezes, sem eco; para automação, uma linha na entrada padrão. Não há argumento nem variável para ela, e não existe senha padrão. 12 a 128 caracteres. Use dados fictícios.
 - **Repetir é seguro:** `bootstrap` não pede nem altera senha existente e não reverte facilitador desativado ou vínculo revogado.
 - **Senha esquecida:** facilitador, `scripts/admin.sh facilitator reset --email ...`; cliente, pelo facilitador vinculado na API. A credencial temporária aparece uma única vez, vale 24 h e obriga a trocar a senha; a senha e as sessões anteriores deixam de valer na hora.
+- **Bloqueio por divergência (DEV-044):** `scripts/admin.sh reconcile --alias minha-turma` reconcilia a turma e bloqueia o que estiver divergente; `scripts/admin.sh integrity list --alias minha-turma` lista os bloqueios; `scripts/admin.sh integrity release --alias minha-turma (--account <conta> | --workspace) --justification "..."` libera só depois de uma reconciliação nova consistente para o escopo. Detalhes no README da API.
 - **Códigos de saída:** 0 sucesso ou sem mudança; 1 falha; 2 uso ou entrada inválida; 3 já existe, não existe ou estado impede.
 - **Serviço `admin`:** conecta como dono do banco, só durante o comando; não sobe com `up` e não publica porta. Para outro projeto: `COMPOSE_ENV_FILES=/caminho/smoke.env scripts/admin.sh --project finbank-v2-smoke ...`.
 
