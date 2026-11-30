@@ -102,10 +102,45 @@ scripts/down.sh                        # para e remove os containers, PRESERVAND
 ## Verificação estática (DEV-007)
 
 ```sh
-scripts/verify.sh   # contrato web → API idêntico nos dois repositórios, compose config com .env.example (passa) e sem segredos (falha), bash -n e shellcheck (koalaman/shellcheck:v0.11.0 via Docker)
+scripts/verify.sh   # contrato web → API idêntico nos dois repositórios, compose config com .env.example (passa) e sem segredos (falha), bash -n e shellcheck (koalaman/shellcheck:v0.11.0 via Docker), imagens base na recomendação de limpeza e recomendação só de leitura
 ```
 
 Não sobe containers nem toca volumes.
+
+## Recomendação de limpeza (DEV-043)
+
+Depois das execuções locais (fim de aula, smokes, testes da API, falta de disco), veja o que o FinBank V2 deixou no Docker e o que pode ser limpo:
+
+```sh
+scripts/cleanup-advice.sh                       # projeto principal finbank-v2 (ou COMPOSE_PROJECT_NAME)
+scripts/cleanup-advice.sh --project finbank-v2-turma   # outro projeto principal finbank-v2-<sufixo>
+```
+
+- **Só recomenda:** o script lista e mede, e imprime os comandos de limpeza para você revisar e copiar. Ele **não remove nada** e não acessa a rede.
+- **Grupos:**
+  1. imagens de projetos descartáveis (`finbank-v2-<sufixo>`), que são reconstruídas no próximo smoke;
+  2. imagens do projeto principal, se ele não estiver no ar (com o ambiente no ar, o script pede `scripts/down.sh` antes);
+  3. containers parados dos projetos FinBank V2 e dos testes da API (testcontainers);
+  4. dados de projetos descartáveis, pelo `reset-data.sh` de cada projeto;
+  5. dados do projeto principal, **só informados**;
+  6. imagens órfãs;
+  7. cache de build;
+  8. imagens base do V2, sempre mantidas.
+- **Comandos globais:** `docker image prune` e `docker builder prune` afetam **todos** os projetos da máquina, e a saída avisa isso.
+- **Nunca recomendados:** containers em execução, imagens base do V2 e recursos de outros projetos (identificados pelo rótulo `com.docker.compose.project` e pelo padrão `finbank-v2(-sufixo)`).
+- **Código de saída:** 0, mesmo com recomendações; 1 com o Docker indisponível; 2 com argumento ou projeto inválido.
+- **Plataformas:** macOS e Linux, inclusive o Bash 3.2 do macOS. No Windows, use o WSL 2 ou o Git Bash, com o Docker Desktop.
+- **Versão verificada:** Docker 29.7.2 e Compose 5.5.1.
+- **Teste do script:** `scripts/test-cleanup-advice.sh` cria projetos Compose descartáveis (a partir de `postgres:18.6-alpine` local, sem pull), confere a saída e remove tudo o que criou. Ele sobe containers e por isso não faz parte do `verify.sh`.
+
+Exemplo de trecho da saída:
+
+```text
+1. Imagens de projetos descartáveis (smokes e testes finbank-v2-<sufixo>)
+  4 imagem(ns), ~2.6 GB: finbank-v2-smoke-admin:latest finbank-v2-smoke-api:latest ...
+  Recomendação: docker image rm finbank-v2-smoke-admin:latest finbank-v2-smoke-api:latest ...
+  Impacto: voltam a ser construídas no próximo smoke.
+```
 
 ## Operação destrutiva (separada e explícita)
 
@@ -128,4 +163,4 @@ docker compose -p finbank-v2-smoke --env-file /caminho/smoke.env up -d --build -
 COMPOSE_ENV_FILES=/caminho/smoke.env scripts/reset-data.sh --confirm-destroy-finbank-v2-data --project finbank-v2-smoke
 ```
 
-As imagens construídas (`finbank-v2-<projeto>-api`, `-migrate` e `-web`) continuam no cache local. Remova-as com `docker image rm` se quiser liberar espaço.
+As imagens construídas (`finbank-v2-<projeto>-api`, `-migrate` e `-web`) continuam no cache local. `scripts/cleanup-advice.sh` mostra o que pode ser removido e os comandos exatos.
