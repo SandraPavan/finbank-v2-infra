@@ -72,6 +72,38 @@ services:
     networks: [foundation]
     restart: unless-stopped
 
+  # Worker do PIX Automático (DEV-056): processo próprio, mesma imagem da API, sem HTTP e sem porta publicada.
+  # Conecta pelo usuário de execução; o batimento em arquivo alimenta o healthcheck. SIGTERM encerra em ordem.
+  worker:
+    build:
+      context: ../finbank-v2-api
+      target: runtime
+    entrypoint: ["node", "--import", "./dist/telemetry-worker.js", "dist/worker.js"]
+    command: []
+    environment:
+      DATABASE_URL: *runtime-database-url
+      FINBANK_ENVIRONMENT: ISOLATED
+      # Valores iniciais; limites validados na partida (README da API).
+      WORKER_CYCLE_SECONDS: "30"
+      WORKER_LEASE_SECONDS: "60"
+      WORKER_CLAIM_BATCH: "50"
+      WORKER_WAKE_POLL_MS: "1000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      # Saudável somente com batimento do laço nos últimos 60 s.
+      test: ["CMD", "node", "dist/worker-healthcheck.js"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+    stop_grace_period: 30s
+    networks: [foundation]
+    restart: unless-stopped
+
   # Linha de comando do operador (DEV-019): só sob demanda, por scripts/admin.sh. Não sobe com `up`,
   # não publica porta e é o único serviço, além da migração, que conecta como dono do esquema.
   admin:

@@ -1,6 +1,6 @@
 # finbank-v2-infra
 
-Ambiente local da fundação do FinBank V2 (DEV-004; papéis separados no banco na DEV-012): Docker Compose com PostgreSQL, migração, API e web. Este repositório é público. O ambiente completo precisa só dos repositórios públicos `finbank-v2-api` e `finbank-v2-web`. Não há infraestrutura de produção, worker ou observabilidade nesta fase.
+Ambiente local da fundação do FinBank V2 (DEV-004; papéis separados no banco na DEV-012): Docker Compose com PostgreSQL, migração, API, worker do PIX Automático (DEV-056) e web. Este repositório é público. O ambiente completo precisa só dos repositórios públicos `finbank-v2-api` e `finbank-v2-web`. Não há infraestrutura de produção nem stack de observabilidade nesta fase.
 
 ## Convenção de checkout
 
@@ -33,6 +33,7 @@ Docker Engine com Compose v2 (verificado com Docker 29.7.2 e Compose v5.5.1). O 
 | `postgres` | `postgres:18.6-alpine` | Banco com volume nomeado e healthcheck `pg_isready` | `127.0.0.1:15432` |
 | `migrate` | `../finbank-v2-api`, estágio `migrate` | Executa `prisma migrate deploy` uma vez e termina | — |
 | `api` | `../finbank-v2-api`, estágio `runtime` | NestJS (`node dist/main.js`), usuário sem root; sobe só depois do `migrate` terminar com sucesso; healthcheck pelo readiness | `127.0.0.1:13000` |
+| `worker` | `../finbank-v2-api`, estágio `runtime` | Worker do PIX Automático (`node --import ./dist/telemetry-worker.js dist/worker.js`), mesma imagem da API, sem HTTP; sobe depois do `migrate`; healthcheck pelo batimento do laço | — |
 | `web` | `../finbank-v2-web` | Build Vite servido por `nginxinc/nginx-unprivileged:1.30.6-alpine`; healthcheck pelo `index` | `127.0.0.1:18080` |
 
 - **Identidade:** projeto `finbank-v2`. Rede `finbank-v2_foundation`, volume `finbank-v2_postgres-data`, containers `finbank-v2-<serviço>-1`.
@@ -40,6 +41,7 @@ Docker Engine com Compose v2 (verificado com Docker 29.7.2 e Compose v5.5.1). O 
 - **Volume:** no PostgreSQL 18, o volume é montado em `/var/lib/postgresql`, e os dados ficam em `/var/lib/postgresql/18/docker`.
 - **Healthchecks (DEV-005):** os checks do Compose usam o mesmo contrato HTTP dos endpoints, e por isso `up --wait` só termina com a API realmente pronta.
   - `api`: `node dist/healthcheck.js` só é saudável com `GET /health/ready` → 200. O contrato está no README da API.
+  - `worker`: `node dist/worker-healthcheck.js` só é saudável com batimento do laço nos últimos 60 s (arquivo no diretório temporário do container); interval 10 s, timeout 3 s, retries 3, start_period 15 s.
   - `web`: `wget` em `/`.
   - Parâmetros técnicos (não são SLO): interval 5 s, timeout 3 s, retries 3, start_period 10 s (API) e 5 s (web).
 - **Banco cai depois da subida:** a API continua `running`, mas fica `unhealthy` (`/health/ready` → 503, `/health/live` → 200) e volta a `healthy` quando o banco retorna. O Compose não reinicia containers `unhealthy`; `restart: unless-stopped` age só quando o processo termina.
@@ -58,6 +60,10 @@ cp .env.example .env   # .env é ignorado pelo Git; troque os valores fictícios
 - **Senhas e `DATABASE_URL`:** as URLs do dono (migração) e do usuário de execução (API) são montadas a partir dessas variáveis, apontando para o host interno `postgres`. Por isso, as senhas devem usar só letras, dígitos, `-`, `_` e `.`.
 - **Ambiente existente:** quem já tem `.env` precisa acrescentar `RUNTIME_DB_USER` e `RUNTIME_DB_PASSWORD`; sem elas, `config` e `up` falham com a mensagem "defina … no .env". O volume de dados não é alterado: o próximo `up` cria o usuário de execução e concede os privilégios.
 - **Segredos fora das imagens:** nenhum segredo entra nas imagens. As variáveis são fornecidas só quando os containers rodam.
+
+## Worker do PIX Automático (DEV-056)
+
+O serviço `worker` sobe com `docker compose up`, conecta pelo mesmo usuário de execução da API e não publica porta. A cada ciclo (30 s) gera as competências e atualiza a elegibilidade de cada turma ativa e não pausada e reivindica as ocorrências vencidas; nesta versão, a reivindicação é só liberada, sem movimentar saldo. A varredura do facilitador pede um ciclo imediato, consultado a cada 1 s. A pausa por turma é feita pelo facilitador na API. Intervalo, lease, lote e sondagem ficam no `environment` do serviço (`WORKER_CYCLE_SECONDS`, `WORKER_LEASE_SECONDS`, `WORKER_CLAIM_BATCH`, `WORKER_WAKE_POLL_MS`), com limites validados na partida (README da API). Logs: `docker compose logs -f worker`. `docker compose stop worker` envia SIGTERM: o worker não começa trabalho novo, conclui o que já reivindicou e fecha a conexão (até 30 s). Duas instâncias não reivindicam a mesma ocorrência.
 
 ## Primeiro acesso (DEV-019)
 
@@ -91,7 +97,7 @@ Jornadas reais no navegador, em projeto descartável (alteram senhas, criam turm
 ```sh
 docker compose config --quiet          # valida a configuração
 docker compose up -d --build --wait    # constrói e sobe tudo
-docker compose ps -a                   # estado (api/web "healthy"; migrate "Exited (0)")
+docker compose ps -a                   # estado (api/worker/web "healthy"; migrate "Exited (0)")
 curl http://127.0.0.1:13000/health/live    # API viva → {"status":"ok"}
 curl http://127.0.0.1:13000/health/ready   # API pronta → {"status":"ok","checks":{"database":"up"}} (503 se o banco cair)
 curl http://127.0.0.1:18080/           # web
