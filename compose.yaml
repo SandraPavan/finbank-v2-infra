@@ -92,6 +92,9 @@ services:
       WORKER_RETRY_FIRST_DELAY_SECONDS: "60"
       WORKER_RETRY_NEXT_DELAY_SECONDS: "300"
       WORKER_RECOVERY_WINDOW_SECONDS: "86400"
+      WORKER_OUTBOX_BATCH: "100"
+      WORKER_OUTBOX_ATTEMPTS: "5"
+      WORKER_OUTBOX_RETRY_SECONDS: "30"
     depends_on:
       postgres:
         condition: service_healthy
