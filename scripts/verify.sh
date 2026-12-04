@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 
 SHELLCHECK_IMAGE="koalaman/shellcheck:v0.11.0"
 
-echo "1/8 compose config com .env.example (deve passar)"
+echo "1/9 compose config com .env.example (deve passar)"
 docker compose --env-file .env.example config --quiet
 
 # O modo HTTP local só é aceitável com a API publicada apenas em loopback (DEV-017).
@@ -36,7 +36,7 @@ if [ "$(grep -c '"published":' <<<"$with_admin")" != "$(grep -c '"published":' <
   exit 1
 fi
 
-echo "2/8 compose config sem segredos (deve falhar)"
+echo "2/9 compose config sem segredos (deve falhar)"
 if env -u POSTGRES_USER -u POSTGRES_PASSWORD -u POSTGRES_DB -u RUNTIME_DB_USER -u RUNTIME_DB_PASSWORD \
   docker compose --env-file /dev/null config --quiet >/dev/null 2>&1; then
   echo "erro: compose config aceitou configuração sem segredos obrigatórios" >&2
@@ -52,26 +52,26 @@ if env -u RUNTIME_DB_USER -u RUNTIME_DB_PASSWORD \
   exit 1
 fi
 
-echo "3/8 sintaxe dos scripts (bash -n)"
+echo "3/9 sintaxe dos scripts (bash -n)"
 for script in scripts/*.sh; do
   bash -n "$script"
 done
 
-echo "4/8 shellcheck ($SHELLCHECK_IMAGE)"
+echo "4/9 shellcheck ($SHELLCHECK_IMAGE)"
 scripts_to_check=()
 for script in scripts/*.sh; do
   scripts_to_check+=("$(basename "$script")")
 done
 docker run --rm -v "$PWD/scripts:/mnt:ro" -w /mnt "$SHELLCHECK_IMAGE" "${scripts_to_check[@]}"
 
-echo "5/8 contrato web → API idêntico nos dois repositórios"
+echo "5/9 contrato web → API idêntico nos dois repositórios"
 pact="finbank-v2-web-finbank-v2-api.json"
 if ! cmp -s "../finbank-v2-web/pacts/$pact" "../finbank-v2-api/test/contract/pacts/$pact"; then
   echo "erro: o pacto da web difere da cópia da API (copie finbank-v2-web/pacts/ para finbank-v2-api/test/contract/pacts/ e rode npm run test:contract na API)" >&2
   exit 1
 fi
 
-echo "6/8 imagens base fixadas presentes na recomendação de limpeza (DEV-043)"
+echo "6/9 imagens base fixadas presentes na recomendação de limpeza (DEV-043)"
 advice="scripts/cleanup-advice.sh"
 bases="$(grep -E "^BASE_IMAGES=" "$advice")"
 pinned="$( { grep -hoE '^FROM [^ ]+:[^ ]+' ../finbank-v2-api/Dockerfile ../finbank-v2-web/Dockerfile | cut -d' ' -f2; grep -hoE 'image: [^ ]+' compose.yaml compose.observability.yaml | cut -d' ' -f2; } | sort -u)"
@@ -82,7 +82,7 @@ for image in $pinned; do
   fi
 done
 
-echo "7/8 recomendação de limpeza só lê o Docker (DEV-043)"
+echo "7/9 recomendação de limpeza só lê o Docker (DEV-043)"
 if grep -nE '(^|[;&|(]|\$\()[[:space:]]*docker[[:space:]]' "$advice"; then
   echo "erro: $advice executa o docker fora da função de leitura dk()" >&2
   exit 1
@@ -92,7 +92,7 @@ if [ "$(grep -c 'command docker' "$advice")" != "1" ]; then
   exit 1
 fi
 
-echo "8/8 stack de observabilidade opcional (DEV-062)"
+echo "8/9 stack de observabilidade opcional (DEV-062)"
 # Sem o arquivo da stack: nenhum serviço dela e a exportação da API e do worker desligada.
 for service in otel-collector tempo loki prometheus grafana; do
   if docker compose --env-file .env.example config --services | grep -qx "$service"; then
@@ -129,3 +129,6 @@ if env -u OBS_GRAFANA_ADMIN_PASSWORD \
 fi
 
 echo "verificações do infra concluídas"
+
+echo "9/9 dashboards do Grafana versionados (DEV-064)"
+scripts/check-dashboards.sh

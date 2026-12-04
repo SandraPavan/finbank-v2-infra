@@ -101,6 +101,8 @@ services:
       GF_SNAPSHOTS_EXTERNAL_ENABLED: "false"
     volumes:
       - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      # Dashboards versionados (DEV-064), fora do volume de dados do Grafana.
+      - ./observability/grafana/dashboards:/etc/grafana/dashboards:ro
       - grafana-data:/var/lib/grafana
     ports:
       - "127.0.0.1:${GRAFANA_HOST_PORT:-13300}:3000"

@@ -1,0 +1,15 @@
+# Dashboards técnico e de domínio da stack local, provisionados por arquivo (OBS-005). Versionados neste repositório:
+# a interface não salva alterações nem exclui (mudança só pelo arquivo, conferido por scripts/check-dashboards.sh).
+apiVersion: 1
+
+providers:
+  - name: finbank-v2
+    folder: FinBank V2
+    folderUid: finbank-v2
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/dashboards
+      foldersFromFilesStructure: false

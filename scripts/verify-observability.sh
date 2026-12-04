@@ -2,7 +2,8 @@
 # Verificação de ponta a ponta da stack local de observabilidade (DEV-062), num projeto Compose DESCARTÁVEL.
 # Sobe compose.yaml + compose.observability.yaml, faz pedidos reais e confere, pela rede interna do projeto:
 # trace da API e do worker no Tempo, log com o mesmo traceId no Loki, só os índices permitidos no Loki, alvos do
-# Prometheus no ar, métricas da API e do worker no Prometheus só com labels permitidos (DEV-063), fontes de dados do Grafana com login (sem acesso anônimo) e a API e o worker operando com o Collector
+# Prometheus no ar, métricas da API e do worker no Prometheus só com labels permitidos (DEV-063), fontes de dados do Grafana com login (sem acesso anônimo), dashboards
+# provisionados e não editáveis com as consultas executando no Prometheus e "sem dados" com a API parada (DEV-064) e a API e o worker operando com o Collector
 # parado. No fim remove containers, rede e volumes DO PROJETO INFORMADO (use --keep para inspecionar antes).
 # Recusa o projeto persistente finbank-v2 e projetos que já existam.
 # Uso: scripts/verify-observability.sh --project finbank-v2-<sufixo> --env-file ARQUIVO [--keep]
@@ -82,22 +83,22 @@ request() { curl -s -o /dev/null -w '%{http_code}' -H "traceparent: 00-$1-00f067
 loki_query() { internal "http://loki:3100/loki/api/v1/query_range?query=$1&limit=5&since=15m"; }
 grafana() { curl -s -K <(printf 'user = "%s:%s"\n' "$grafana_user" "$grafana_password") "http://127.0.0.1:$grafana_port$1"; }
 
-echo "1/8 subir o projeto $project com a stack"
+echo "1/10 subir o projeto $project com a stack"
 dc up -d --wait --build >/dev/null
 
-echo "2/8 trace e log do mesmo pedido da API (Tempo e Loki)"
+echo "2/10 trace e log do mesmo pedido da API (Tempo e Loki)"
 trace_id="$(new_trace)"
 [[ "$(request "$trace_id")" == 200 ]] || fail "a API não respondeu 200"
 wait_for '"finbank-v2-api"' 30 internal "http://tempo:3200/api/v2/traces/$trace_id" || fail "trace $trace_id da API não chegou ao Tempo"
 wait_for "$trace_id" 30 loki_query "%7Bservice_name%3D%22finbank-v2-api%22%7D%20%7C%3D%20%22$trace_id%22" \
   || fail "log com o traceId $trace_id não chegou ao Loki"
 
-echo "3/8 trace e log do worker"
+echo "3/10 trace e log do worker"
 wait_for '"rootServiceName":"finbank-v2-worker"' 30 internal 'http://tempo:3200/api/search?q=%7Bresource.service.name%3D%22finbank-v2-worker%22%7D&limit=1' \
   || fail "nenhum trace do worker no Tempo"
 wait_for '"service_name":"finbank-v2-worker"' 30 loki_query '%7Bservice_name%3D%22finbank-v2-worker%22%7D' || fail "nenhum log do worker no Loki"
 
-echo "4/8 só os índices permitidos no Loki; alvos do Prometheus no ar"
+echo "4/10 só os índices permitidos no Loki; alvos do Prometheus no ar"
 labels="$(internal 'http://loki:3100/loki/api/v1/labels?since=15m')"
 for label in $(grep -oE '"[a-z_]+"' <<<"${labels#*\"data\":}" | tr -d '"'); do
   case "$label" in
@@ -108,7 +109,7 @@ done
 targets="$(internal 'http://127.0.0.1:9090/api/v1/targets?state=active')"
 [[ "$(grep -o '"health":"up"' <<<"$targets" | wc -l | tr -d ' ')" == 4 ]] || fail "nem todos os alvos do Prometheus estão no ar"
 
-echo "5/8 métricas da API e do worker no Prometheus, só com labels permitidos (DEV-063)"
+echo "5/10 métricas da API e do worker no Prometheus, só com labels permitidos (DEV-063)"
 prom_query() { internal "http://127.0.0.1:9090/api/v1/query?query=$1"; }
 wait_for '"job":"finbank-v2-api"' 45 prom_query 'finbank_http_server_request_duration_seconds_count' || fail "métricas HTTP da API não chegaram ao Prometheus"
 wait_for '"job":"finbank-v2-worker"' 45 prom_query 'finbank_worker_cycles_total' || fail "ciclos do worker não chegaram ao Prometheus"
@@ -123,14 +124,47 @@ for label in $(grep -oE '"[a-z_]+":' <<<"${series#*\"data\":}" | tr -d '":' | so
   esac
 done
 
-echo "6/8 Grafana: login exigido e fontes de dados saudáveis"
+echo "6/10 Grafana: login exigido e fontes de dados saudáveis"
 anonymous="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$grafana_port/api/datasources")"
 [[ "$anonymous" == 401 ]] || fail "o Grafana respondeu $anonymous sem login (esperado 401)"
 for uid in finbank-tempo finbank-loki finbank-prometheus; do
   [[ "$(grafana "/api/datasources/uid/$uid/health")" == *'"status":"OK"'* ]] || fail "fonte de dados $uid sem saúde no Grafana"
 done
 
-echo "7/8 Collector parado: API e worker seguem operando"
+echo "7/10 dashboards provisionados, não editáveis, e consultas executando no Prometheus (DEV-064)"
+for uid in finbank-tecnico finbank-dominio; do
+  board="$(grafana "/api/dashboards/uid/$uid")"
+  [[ "$board" == *'"provisioned":true'* && "$board" == *'"folderTitle":"FinBank V2"'* ]] || fail "dashboard $uid não provisionado na pasta FinBank V2"
+done
+deleted="$(curl -s -o /dev/null -w '%{http_code}' -K <(printf 'user = "%s:%s"\n' "$grafana_user" "$grafana_password") -X DELETE "http://127.0.0.1:$grafana_port/api/dashboards/uid/finbank-tecnico")"
+[[ "$deleted" == 400 ]] || fail "o Grafana aceitou excluir um dashboard provisionado ($deleted)"
+# Séries obrigatórias depois dos pedidos técnicos deste script; as de domínio dependem de operações (jornadas da web).
+required="Pedidos sem erro de servidor (5 min)|API: segundos desde o último envio|Worker: segundos desde o último envio|Worker: segundos desde o último ciclo|Requisições por classe de status|Ciclos do worker por resultado|Filas da outbox|Memória da API e do worker|Memória da stack|Alvos coletados no ar"
+for _ in $(seq 6); do request "$(new_trace)" >/dev/null; sleep 5; done
+queries="$(scripts/check-dashboards.sh --queries)"
+while IFS=$'\t' read -r uid title query; do
+  result="$(internal "http://127.0.0.1:9090/api/v1/query?query=$query" </dev/null)"
+  [[ "$result" == *'"status":"success"'* ]] || fail "consulta do painel '$title' ($uid) falhou no Prometheus"
+  if [[ "|$required|" == *"|$title|"* && "$result" != *'"metric"'* ]]; then
+    fail "o painel '$title' ($uid) ficou sem séries depois dos pedidos"
+  fi
+done <<<"$queries"
+
+echo "8/10 API parada: disponibilidade da API sem dados (nunca 100%)"
+liveness="$(grep -F $'\tAPI: segundos desde o último envio\t' <<<"$queries" | cut -f3)"
+availability="$(grep -F $'\tPedidos sem erro de servidor (5 min)\t' <<<"$queries" | cut -f3)"
+dc stop api >/dev/null
+wait_for '"result":[]' 45 internal "http://127.0.0.1:9090/api/v1/query?query=$liveness" || fail "o painel de envio da API não ficou sem dados com a API parada"
+[[ "$(internal "http://127.0.0.1:9090/api/v1/query?query=$availability")" == *'"result":[]'* ]] || fail "a disponibilidade da API não ficou sem dados com a API parada"
+dc start api >/dev/null
+api_back=false
+for _ in $(seq 30); do
+  if [[ "$(dc ps --format '{{.Health}}' api)" == healthy ]]; then api_back=true; break; fi
+  sleep 2
+done
+[[ "$api_back" == true ]] || fail "a API não voltou a ficar saudável"
+
+echo "9/10 Collector parado: API e worker seguem operando"
 dc stop otel-collector >/dev/null
 [[ "$(request "$(new_trace)")" == 200 ]] || fail "a API deixou de responder com o Collector parado"
 sleep 10
@@ -138,7 +172,7 @@ sleep 10
 [[ "$(dc ps --format '{{.Health}}' api)" == healthy ]] || fail "a API deixou de ficar saudável com o Collector parado"
 dc start otel-collector >/dev/null
 
-echo "8/8 Collector de volta: envio retomado"
+echo "10/10 Collector de volta: envio retomado"
 trace_id="$(new_trace)"
 wait_for 200 15 request "$trace_id" || fail "a API não respondeu depois da volta do Collector"
 wait_for '"finbank-v2-api"' 30 internal "http://tempo:3200/api/v2/traces/$trace_id" || fail "o envio não foi retomado depois da volta do Collector"
