@@ -88,6 +88,10 @@ services:
       WORKER_LEASE_SECONDS: "60"
       WORKER_CLAIM_BATCH: "50"
       WORKER_WAKE_POLL_MS: "1000"
+      WORKER_RETRY_ATTEMPTS: "3"
+      WORKER_RETRY_FIRST_DELAY_SECONDS: "60"
+      WORKER_RETRY_NEXT_DELAY_SECONDS: "300"
+      WORKER_RECOVERY_WINDOW_SECONDS: "86400"
     depends_on:
       postgres:
         condition: service_healthy
