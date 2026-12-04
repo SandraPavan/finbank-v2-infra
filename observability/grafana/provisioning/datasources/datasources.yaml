@@ -1,0 +1,37 @@
+# Datasources do Grafana da stack local (DEV-062), provisionados por arquivo (OBS-005). Trace → logs e logs → trace
+# pelo traceId, que fica no corpo do registro (nunca como label).
+apiVersion: 1
+
+datasources:
+  - name: Tempo
+    uid: finbank-tempo
+    type: tempo
+    access: proxy
+    url: http://tempo:3200
+    editable: false
+    jsonData:
+      tracesToLogsV2:
+        datasourceUid: finbank-loki
+        spanStartTimeShift: '-5m'
+        spanEndTimeShift: '5m'
+        customQuery: true
+        query: '{service_name=~".+"} |= "$${__span.traceId}"'
+  - name: Loki
+    uid: finbank-loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    editable: false
+    jsonData:
+      derivedFields:
+        - name: traceId
+          matcherRegex: '"traceId":"([0-9a-f]{32})"'
+          datasourceUid: finbank-tempo
+          url: '$${__value.raw}'
+  - name: Prometheus
+    uid: finbank-prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false

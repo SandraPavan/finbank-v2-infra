@@ -55,8 +55,9 @@ cp .env.example .env   # .env é ignorado pelo Git; troque os valores fictícios
 - **Obrigatórias:** `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `RUNTIME_DB_USER` e `RUNTIME_DB_PASSWORD`. Se alguma faltar, `docker compose config` e `up` falham com a mensagem "defina … no .env".
 - **Dois papéis no banco (DEV-012):** `POSTGRES_USER` é o dono do esquema e só o serviço `migrate` o usa. A API conecta com `RUNTIME_DB_USER`, um usuário sem posse de objetos e com privilégios mínimos (membro do papel `finbank_runtime`). A cada `up`, o `migrate` aplica as migrações e cria ou atualiza esse usuário com a senha do `.env` (idempotente; só o verificador SCRAM chega ao banco). `RUNTIME_DB_USER` deve ser diferente de `POSTGRES_USER`: 3 a 63 caracteres `a-z`, `0-9` ou `_`. `RUNTIME_DB_PASSWORD`: 16 a 128 caracteres.
 - **Autenticação em HTTP local (DEV-017):** o `compose.yaml` define `COOKIE_TRANSPORT=local-http` para a API, sem nada a acrescentar no `.env`. Nesse modo, as rotas de autenticação só atendem endereços da própria máquina (`localhost`, `127.0.0.1` e `[::1]`). Não use este Compose para publicar em rede: hospedagem exige HTTPS e o modo seguro, que é o padrão da API.
-- **Logs da API (DEV-046):** uma linha JSON por evento (`docker compose logs api`), sem dados pessoais nem segredos. O nível padrão é `info`; para mudar, defina `LOG_LEVEL` (`debug`, `info`, `warn`, `error` ou `silent`) no ambiente do serviço `api`. Coleta e retenção vêm com a stack de observabilidade.
-- **Traces da API (DEV-047):** a imagem inicia o OpenTelemetry com o exporter desligado (`TRACE_EXPORTER=none`); nada sai do container. Quando houver um Collector no Compose, `TRACE_EXPORTER=otlp` e `TRACE_OTLP_ENDPOINT=http://<serviço>:4318/v1/traces` (só destinos do próprio ambiente são aceitos).
+- **Logs da API (DEV-046):** uma linha JSON por evento (`docker compose logs api`), sem dados pessoais nem segredos. O nível padrão é `info`; para mudar, defina `LOG_LEVEL` (`debug`, `info`, `warn`, `error` ou `silent`) no ambiente do serviço `api`. Coleta e retenção: stack de observabilidade (DEV-062), abaixo.
+- **Traces da API (DEV-047):** a imagem inicia o OpenTelemetry com o exporter desligado (`TRACE_EXPORTER=none`); nada sai do container. Só o `compose.observability.yaml` liga o envio, para o Collector interno (DEV-062).
+- **Stack de observabilidade (DEV-062):** opcional; `OBS_GRAFANA_ADMIN_USER` e `OBS_GRAFANA_ADMIN_PASSWORD` só são exigidas quando ela é usada. Veja a seção própria.
 - **Senhas e `DATABASE_URL`:** as URLs do dono (migração) e do usuário de execução (API) são montadas a partir dessas variáveis, apontando para o host interno `postgres`. Por isso, as senhas devem usar só letras, dígitos, `-`, `_` e `.`.
 - **Ambiente existente:** quem já tem `.env` precisa acrescentar `RUNTIME_DB_USER` e `RUNTIME_DB_PASSWORD`; sem elas, `config` e `up` falham com a mensagem "defina … no .env". O volume de dados não é alterado: o próximo `up` cria o usuário de execução e concede os privilégios.
 - **Segredos fora das imagens:** nenhum segredo entra nas imagens. As variáveis são fornecidas só quando os containers rodam.
@@ -105,13 +106,35 @@ docker compose logs -f api             # logs
 scripts/down.sh                        # para e remove os containers, PRESERVANDO os dados
 ```
 
-- **Dados preservados por padrão:** `scripts/down.sh` (ou `docker compose down`, sem `-v`) mantém o volume `finbank-v2_postgres-data`. O `down.sh` recusa `-v` e `--volumes`.
+## Stack de observabilidade (DEV-062)
+
+Opcional, local e para uma pessoa: OpenTelemetry Collector, Tempo (traces), Loki (logs), Prometheus (métricas técnicas dos próprios componentes) e Grafana, com as fontes de dados já provisionadas. Sem o arquivo adicional nada muda: nenhum serviço a mais e a exportação da API e do worker desligada.
+
+```sh
+docker compose -f compose.yaml -f compose.observability.yaml up -d --build --wait   # sobe tudo, com a stack
+# Grafana: http://127.0.0.1:13300 (GRAFANA_HOST_PORT), login com OBS_GRAFANA_ADMIN_USER e OBS_GRAFANA_ADMIN_PASSWORD do .env
+scripts/down.sh                                                                     # para tudo, preservando os dados
+```
+
+- **Imagens fixadas:** `otel/opentelemetry-collector:0.166.0`, `grafana/tempo:3.1.1`, `grafana/loki:3.7.11`, `prom/prometheus:v3.16.0` e `grafana/grafana:13.3.2`. Configurações versionadas em `observability/`.
+- **Fluxo:** a API e o worker enviam traces e logs por OTLP/HTTP ao Collector (`TRACE_EXPORTER=otlp` e `LOG_EXPORTER=otlp`, definidos só neste arquivo), que repassa ao Tempo e ao Loki. Os logs continuam iguais em `docker compose logs`; o Loki recebe a mesma linha JSON, já filtrada (README da API). O Prometheus coleta só as métricas internas do Collector, do Tempo, do Loki e dele mesmo; as métricas da aplicação ficam para uma etapa seguinte.
+- **Exposição:** só o Grafana é publicado, em `127.0.0.1`. Collector, Tempo, Loki e Prometheus ficam na rede interna do projeto, sem porta no host.
+- **Acesso:** o Grafana exige login com as credenciais do `.env`, sem valor padrão (sem elas, `config` e `up` com o arquivo adicional falham). Acesso anônimo, cadastro, criação de organizações, verificação de atualizações, notícias, instalação de plugins, snapshots externos e estatísticas de uso ficam desligados. As fontes de dados não são editáveis pela interface.
+- **Correlação:** no Grafana, um trace do Tempo abre os logs do mesmo `traceId` no Loki, e o `traceId` de um log abre o trace no Tempo.
+- **Índices do Loki:** só `service_name`, `deployment_environment_name` e `level`. Os demais campos ficam no corpo da linha, pesquisável com `|=` ou `| json`.
+- **Retenção (expiração automática):** logs `OBS_LOGS_RETENTION` (padrão `168h`), traces `OBS_TRACES_RETENTION` (padrão `72h`), métricas `OBS_METRICS_RETENTION` (padrão `15d`) com teto de disco `OBS_METRICS_MAX_SIZE` (padrão `1GB`). Os dados ficam nos volumes `tempo-data`, `loki-data`, `prometheus-data` e `grafana-data` do projeto.
+- **Limites de recursos:** 256 MB (Collector e Grafana) ou 512 MB (Tempo, Loki e Prometheus) e meia CPU por serviço. São provisórios, sem medição ainda.
+- **Falha da stack:** a API e o worker não dependem dela para subir nem para operar. Com o Collector fora, o envio falha e é descartado, sem efeito em respostas, saldos, pagamentos ou auditoria.
+- **Só uso local:** sem HTTPS no Grafana e sem controle de acesso por turma (quem entra vê a telemetria de todas as turmas). Não use em ambiente compartilhado nem publique a porta em rede.
+- **Verificação de ponta a ponta:** `scripts/verify-observability.sh --project finbank-v2-<sufixo> --env-file /caminho/obs.env` sobe tudo num projeto descartável novo, faz pedidos reais e confere: trace da API e do worker no Tempo, log com o mesmo `traceId` no Loki, só os índices permitidos, alvos do Prometheus no ar, login exigido e fontes de dados saudáveis no Grafana, e API e worker operando com o Collector parado e o envio retomado na volta. Ao terminar, remove os containers, a rede e os volumes desse projeto (`--keep` mantém tudo para inspeção). Recusa o projeto `finbank-v2` e projetos que já existam. Sobe containers e por isso não faz parte do `verify.sh`.
+
+- **Dados preservados por padrão:** `scripts/down.sh` (ou `docker compose down`, sem `-v`) mantém o volume `finbank-v2_postgres-data` e os da stack de observabilidade. O `down.sh` recusa `-v` e `--volumes` e também para os containers da stack (`--remove-orphans`).
 - **Migrações:** são reaplicadas a cada `up`, de forma idempotente.
 
 ## Verificação estática (DEV-007)
 
 ```sh
-scripts/verify.sh   # contrato web → API idêntico nos dois repositórios, compose config com .env.example (passa) e sem segredos (falha), bash -n e shellcheck (koalaman/shellcheck:v0.11.0 via Docker), imagens base na recomendação de limpeza e recomendação só de leitura
+scripts/verify.sh   # contrato web → API idêntico nos dois repositórios, compose config com .env.example (passa) e sem segredos (falha), bash -n e shellcheck (koalaman/shellcheck:v0.11.0 via Docker), imagens base na recomendação de limpeza e recomendação só de leitura; stack de observabilidade só com o arquivo adicional, apenas o Grafana publicado em 127.0.0.1 e senha do Grafana obrigatória
 ```
 
 Não sobe containers nem toca volumes.
@@ -155,11 +178,12 @@ Exemplo de trecho da saída:
 
 ```sh
 scripts/reset-data.sh                                        # só mostra o que seria apagado; não remove nada (exit 1)
-scripts/reset-data.sh --confirm-destroy-finbank-v2-data      # APAGA os containers, a rede e o volume do projeto finbank-v2
+scripts/reset-data.sh --confirm-destroy-finbank-v2-data      # APAGA os containers, a rede e os volumes do projeto finbank-v2
 scripts/reset-data.sh --confirm-destroy-finbank-v2-data --project finbank-v2-smoke   # outro projeto finbank-v2-*
 ```
 
 - **Projetos aceitos:** o script só aceita `finbank-v2` ou `finbank-v2-<sufixo>`.
+- **Volumes removidos:** todos os volumes com o rótulo do projeto, inclusive os da stack de observabilidade (traces, logs, métricas e Grafana).
 - **Autorização:** não execute o reset no ambiente persistente sem autorização explícita. Use `docker compose down -v` diretamente só em projetos descartáveis.
 
 ## Smoke em projeto descartável

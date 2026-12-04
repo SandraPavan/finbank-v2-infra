@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Para o ambiente FinBank V2 preservando os dados (nunca remove volumes).
+# Para o ambiente FinBank V2 preservando os dados (nunca remove volumes). Também para os containers da stack de
+# observabilidade (DEV-062), declarados só no compose.observability.yaml, sem remover os volumes dela.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -11,4 +12,4 @@ for arg in "$@"; do
   esac
 done
 
-exec docker compose down "$@"
+exec docker compose down --remove-orphans "$@"

@@ -11,7 +11,7 @@ PATTERN='^finbank-v2(-[a-z0-9]+)*$'
 COMPOSE_LABEL='com.docker.compose.project'
 # Imagens base do V2: usadas no próximo build e nos testes; só informadas, nunca recomendadas.
 # O verify.sh confere que os FROM e image: fixados nos repositórios estão nesta lista.
-BASE_IMAGES='node:24.21.0-bookworm-slim postgres:18.6-alpine nginxinc/nginx-unprivileged:1.30.6-alpine koalaman/shellcheck:v0.11.0'
+BASE_IMAGES='node:24.21.0-bookworm-slim postgres:18.6-alpine nginxinc/nginx-unprivileged:1.30.6-alpine koalaman/shellcheck:v0.11.0 otel/opentelemetry-collector:0.166.0 grafana/tempo:3.1.1 grafana/loki:3.7.11 prom/prometheus:v3.16.0 grafana/grafana:13.3.2'
 BASE_PREFIX='testcontainers/ryuk:'
 
 usage() {

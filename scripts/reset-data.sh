@@ -25,7 +25,8 @@ if [[ ! "$project" =~ ^finbank-v2(-[a-z0-9]+)*$ ]]; then
 fi
 
 echo "Projeto: $project"
-echo "Serão removidos os containers e a rede do projeto e o volume ${project}_postgres-data."
+echo "Serão removidos os containers e a rede do projeto e os volumes com o rótulo do projeto (${project}_postgres-data e, se a"
+echo "stack de observabilidade foi usada, os de traces, logs, métricas e Grafana)."
 
 if [[ "$confirmed" != true ]]; then
   echo "Nada foi removido. Para confirmar, execute novamente com $confirm_flag" >&2
@@ -33,4 +34,11 @@ if [[ "$confirmed" != true ]]; then
 fi
 
 docker compose -p "$project" down --volumes --remove-orphans
+# Volumes declarados só no compose.observability.yaml (DEV-062) não são vistos pelo down sem esse arquivo: remover pelo
+# rótulo do projeto, já validado acima.
+leftover="$(docker volume ls -q --filter "label=com.docker.compose.project=$project")"
+if [[ -n "$leftover" ]]; then
+  # shellcheck disable=SC2086
+  docker volume rm $leftover >/dev/null
+fi
 echo "Dados do projeto '$project' removidos."
