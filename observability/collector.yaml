@@ -1,5 +1,6 @@
 # OpenTelemetry Collector da stack local (DEV-062): recebe OTLP/HTTP da API e do worker, só pela rede interna do
-# projeto, e entrega traces ao Tempo e logs ao Loki. Sem destino externo. As próprias métricas ficam para o Prometheus.
+# projeto, e entrega traces ao Tempo, logs ao Loki e, desde a DEV-063, as métricas da aplicação ao Prometheus (recepção
+# OTLP dele, também interna). Sem destino externo. As próprias métricas do Collector ficam para a coleta do Prometheus.
 extensions:
   health_check:
     endpoint: 0.0.0.0:13133
@@ -27,6 +28,10 @@ exporters:
     endpoint: http://loki:3100/otlp
     tls:
       insecure: true
+  otlp_http/prometheus:
+    endpoint: http://prometheus:9090/api/v1/otlp
+    tls:
+      insecure: true
 
 service:
   extensions: [health_check]
@@ -50,3 +55,7 @@ service:
       receivers: [otlp]
       processors: [memory_limiter, batch]
       exporters: [otlp_http/loki]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp_http/prometheus]

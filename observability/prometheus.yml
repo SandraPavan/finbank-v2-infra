@@ -1,7 +1,11 @@
-# Prometheus da stack local (DEV-062): por enquanto só as métricas da própria stack; as da aplicação chegam na DEV-063.
+# Prometheus da stack local: coleta as métricas da própria stack (DEV-062) e recebe as da aplicação pelo Collector, na
+# recepção OTLP (DEV-063, `--web.enable-otlp-receiver`, só na rede interna). O serviço vira `job`; o ambiente vira label.
 # Retenção por tempo e tamanho nos argumentos do serviço (compose.observability.yaml).
 global:
   scrape_interval: 15s
+
+otlp:
+  promote_resource_attributes: [deployment.environment.name]
 
 scrape_configs:
   - job_name: prometheus

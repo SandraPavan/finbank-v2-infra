@@ -10,9 +10,11 @@ x-otlp: &otlp
   TRACE_OTLP_ENDPOINT: http://otel-collector:4318/v1/traces
   LOG_EXPORTER: otlp
   LOG_OTLP_ENDPOINT: http://otel-collector:4318/v1/logs
+  METRIC_EXPORTER: otlp
+  METRIC_OTLP_ENDPOINT: http://otel-collector:4318/v1/metrics
 
 services:
-  # A API e o worker passam a enviar traces e logs ao Collector. Não dependem dele para subir nem para operar: se ele
+  # A API e o worker passam a enviar traces, logs e métricas ao Collector. Não dependem dele para subir nem para operar: se ele
   # cair, o envio falha e é descartado, sem efeito nas operações.
   api:
     environment:
@@ -66,6 +68,8 @@ services:
       - --storage.tsdb.path=/prometheus
       - --storage.tsdb.retention.time=${OBS_METRICS_RETENTION:-15d}
       - --storage.tsdb.retention.size=${OBS_METRICS_MAX_SIZE:-1GB}
+      # Métricas da aplicação chegam pelo Collector (DEV-063); a porta continua só na rede interna.
+      - --web.enable-otlp-receiver
     volumes:
       - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus

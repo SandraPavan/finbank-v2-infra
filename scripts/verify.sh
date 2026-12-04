@@ -100,7 +100,7 @@ for service in otel-collector tempo loki prometheus grafana; do
     exit 1
   fi
 done
-if grep -qE '"(TRACE|LOG)_EXPORTER": "otlp"' <<<"$resolved"; then
+if grep -qE '"(TRACE|LOG|METRIC)_EXPORTER": "otlp"' <<<"$resolved"; then
   echo "erro: sem compose.observability.yaml a exportação OTLP deve ficar desligada" >&2
   exit 1
 fi
@@ -111,7 +111,7 @@ if [ "$(grep -c '"published":' <<<"$observability")" != "$(( $(grep -c '"publish
   echo "erro: com a stack de observabilidade, só o Grafana pode ser publicado, e em 127.0.0.1" >&2
   exit 1
 fi
-for variable in TRACE_EXPORTER LOG_EXPORTER; do
+for variable in TRACE_EXPORTER LOG_EXPORTER METRIC_EXPORTER; do
   # Indentação do environment de um serviço (a âncora x-otlp também aparece, no nível de cima).
   if [ "$(grep -c "^        \"$variable\": \"otlp\"" <<<"$observability")" != 2 ]; then
     echo "erro: com a stack, a API e o worker devem declarar $variable=otlp" >&2

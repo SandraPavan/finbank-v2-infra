@@ -2,7 +2,7 @@
 # Verificação de ponta a ponta da stack local de observabilidade (DEV-062), num projeto Compose DESCARTÁVEL.
 # Sobe compose.yaml + compose.observability.yaml, faz pedidos reais e confere, pela rede interna do projeto:
 # trace da API e do worker no Tempo, log com o mesmo traceId no Loki, só os índices permitidos no Loki, alvos do
-# Prometheus no ar, fontes de dados do Grafana com login (sem acesso anônimo) e a API e o worker operando com o Collector
+# Prometheus no ar, métricas da API e do worker no Prometheus só com labels permitidos (DEV-063), fontes de dados do Grafana com login (sem acesso anônimo) e a API e o worker operando com o Collector
 # parado. No fim remove containers, rede e volumes DO PROJETO INFORMADO (use --keep para inspecionar antes).
 # Recusa o projeto persistente finbank-v2 e projetos que já existam.
 # Uso: scripts/verify-observability.sh --project finbank-v2-<sufixo> --env-file ARQUIVO [--keep]
@@ -82,22 +82,22 @@ request() { curl -s -o /dev/null -w '%{http_code}' -H "traceparent: 00-$1-00f067
 loki_query() { internal "http://loki:3100/loki/api/v1/query_range?query=$1&limit=5&since=15m"; }
 grafana() { curl -s -K <(printf 'user = "%s:%s"\n' "$grafana_user" "$grafana_password") "http://127.0.0.1:$grafana_port$1"; }
 
-echo "1/7 subir o projeto $project com a stack"
+echo "1/8 subir o projeto $project com a stack"
 dc up -d --wait --build >/dev/null
 
-echo "2/7 trace e log do mesmo pedido da API (Tempo e Loki)"
+echo "2/8 trace e log do mesmo pedido da API (Tempo e Loki)"
 trace_id="$(new_trace)"
 [[ "$(request "$trace_id")" == 200 ]] || fail "a API não respondeu 200"
 wait_for '"finbank-v2-api"' 30 internal "http://tempo:3200/api/v2/traces/$trace_id" || fail "trace $trace_id da API não chegou ao Tempo"
 wait_for "$trace_id" 30 loki_query "%7Bservice_name%3D%22finbank-v2-api%22%7D%20%7C%3D%20%22$trace_id%22" \
   || fail "log com o traceId $trace_id não chegou ao Loki"
 
-echo "3/7 trace e log do worker"
+echo "3/8 trace e log do worker"
 wait_for '"rootServiceName":"finbank-v2-worker"' 30 internal 'http://tempo:3200/api/search?q=%7Bresource.service.name%3D%22finbank-v2-worker%22%7D&limit=1' \
   || fail "nenhum trace do worker no Tempo"
 wait_for '"service_name":"finbank-v2-worker"' 30 loki_query '%7Bservice_name%3D%22finbank-v2-worker%22%7D' || fail "nenhum log do worker no Loki"
 
-echo "4/7 só os índices permitidos no Loki; alvos do Prometheus no ar"
+echo "4/8 só os índices permitidos no Loki; alvos do Prometheus no ar"
 labels="$(internal 'http://loki:3100/loki/api/v1/labels?since=15m')"
 for label in $(grep -oE '"[a-z_]+"' <<<"${labels#*\"data\":}" | tr -d '"'); do
   case "$label" in
@@ -108,14 +108,29 @@ done
 targets="$(internal 'http://127.0.0.1:9090/api/v1/targets?state=active')"
 [[ "$(grep -o '"health":"up"' <<<"$targets" | wc -l | tr -d ' ')" == 4 ]] || fail "nem todos os alvos do Prometheus estão no ar"
 
-echo "5/7 Grafana: login exigido e fontes de dados saudáveis"
+echo "5/8 métricas da API e do worker no Prometheus, só com labels permitidos (DEV-063)"
+prom_query() { internal "http://127.0.0.1:9090/api/v1/query?query=$1"; }
+wait_for '"job":"finbank-v2-api"' 45 prom_query 'finbank_http_server_request_duration_seconds_count' || fail "métricas HTTP da API não chegaram ao Prometheus"
+wait_for '"job":"finbank-v2-worker"' 45 prom_query 'finbank_worker_cycles_total' || fail "ciclos do worker não chegaram ao Prometheus"
+wait_for '"finbank_queue":"OUTBOX_PENDING"' 45 prom_query 'finbank_backlog' || fail "filas do worker não chegaram ao Prometheus"
+series="$(internal 'http://127.0.0.1:9090/api/v1/series?match%5B%5D=%7B__name__%3D~%22finbank_.%2B%22%7D')"
+for label in $(grep -oE '"[a-z_]+":' <<<"${series#*\"data\":}" | tr -d '":' | sort -u); do
+  case "$label" in
+    __name__|job|instance|le|deployment_environment_name|otel_scope_name|otel_scope_version|otel_scope_schema_url) ;;
+    http_request_method|http_route|http_response_status_class) ;;
+    finbank_failure_class|finbank_result|finbank_reason|finbank_modality|finbank_operation_type|finbank_kind|finbank_queue) ;;
+    *) fail "label não permitido nas métricas da aplicação: $label" ;;
+  esac
+done
+
+echo "6/8 Grafana: login exigido e fontes de dados saudáveis"
 anonymous="$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$grafana_port/api/datasources")"
 [[ "$anonymous" == 401 ]] || fail "o Grafana respondeu $anonymous sem login (esperado 401)"
 for uid in finbank-tempo finbank-loki finbank-prometheus; do
   [[ "$(grafana "/api/datasources/uid/$uid/health")" == *'"status":"OK"'* ]] || fail "fonte de dados $uid sem saúde no Grafana"
 done
 
-echo "6/7 Collector parado: API e worker seguem operando"
+echo "7/8 Collector parado: API e worker seguem operando"
 dc stop otel-collector >/dev/null
 [[ "$(request "$(new_trace)")" == 200 ]] || fail "a API deixou de responder com o Collector parado"
 sleep 10
@@ -123,7 +138,7 @@ sleep 10
 [[ "$(dc ps --format '{{.Health}}' api)" == healthy ]] || fail "a API deixou de ficar saudável com o Collector parado"
 dc start otel-collector >/dev/null
 
-echo "7/7 Collector de volta: envio retomado"
+echo "8/8 Collector de volta: envio retomado"
 trace_id="$(new_trace)"
 wait_for 200 15 request "$trace_id" || fail "a API não respondeu depois da volta do Collector"
 wait_for '"finbank-v2-api"' 30 internal "http://tempo:3200/api/v2/traces/$trace_id" || fail "o envio não foi retomado depois da volta do Collector"
