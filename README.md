@@ -1,6 +1,8 @@
 # finbank-v2-infra
 
-Ambiente local da fundação do FinBank V2 (DEV-004; papéis separados no banco na DEV-012): Docker Compose com PostgreSQL, migração, API, worker do PIX Automático (DEV-056) e web. Este repositório é público. O ambiente completo precisa só dos repositórios públicos `finbank-v2-api` e `finbank-v2-web`. Não há infraestrutura de produção nem stack de observabilidade nesta fase.
+Ambiente local da fundação do FinBank V2 (DEV-004; papéis separados no banco na DEV-012): Docker Compose com PostgreSQL, migração, API, worker do PIX Automático (DEV-056) e web. Este repositório é público. O ambiente completo precisa só dos repositórios públicos `finbank-v2-api` e `finbank-v2-web`. Não há infraestrutura de produção; a stack local de observabilidade é opcional (DEV-062).
+
+**Para usar o FinBank V2** (o que é, instalação passo a passo e primeiro acesso), comece pelo [Guia Funcional](docs/guia-funcional/README.md). Este README traz os detalhes técnicos.
 
 ## Convenção de checkout
 
@@ -141,10 +143,10 @@ scripts/down.sh                                                                 
 ## Verificação estática (DEV-007)
 
 ```sh
-scripts/verify.sh   # contrato web → API idêntico nos dois repositórios, compose config com .env.example (passa) e sem segredos (falha), bash -n e shellcheck (koalaman/shellcheck:v0.11.0 via Docker), imagens base na recomendação de limpeza e recomendação só de leitura; stack de observabilidade só com o arquivo adicional, apenas o Grafana publicado em 127.0.0.1 e senha do Grafana obrigatória; dashboards conferidos por `scripts/check-dashboards.sh` (uid, não editáveis, datasource provisionado, só métricas e labels permitidos, sem limiares nem alertas, sintaxe PromQL pelo promtool de prom/prometheus:v3.16.0, regras em node:24.21.0-bookworm-slim)
+scripts/verify.sh   # contrato web → API idêntico nos dois repositórios, compose config com .env.example (passa) e sem segredos (falha), bash -n e shellcheck (koalaman/shellcheck:v0.11.0 via Docker), imagens base na recomendação de limpeza e recomendação só de leitura; stack de observabilidade só com o arquivo adicional, apenas o Grafana publicado em 127.0.0.1 e senha do Grafana obrigatória; dashboards conferidos por `scripts/check-dashboards.sh` (uid, não editáveis, datasource provisionado, só métricas e labels permitidos, sem limiares nem alertas, sintaxe PromQL pelo promtool de prom/prometheus:v3.16.0, regras em node:24.21.0-bookworm-slim); links relativos dos documentos por `scripts/check-doc-links.sh`
 ```
 
-Não sobe containers nem toca volumes.
+Não sobe containers nem toca volumes. Os links relativos dos arquivos Markdown, inclusive os do Guia Funcional, são conferidos por `scripts/check-doc-links.sh` (DEV-067), na mesma imagem Node, sem rede: destino inexistente, âncora sem título correspondente e link para fora deste repositório são recusados (outros repositórios são citados em texto, porque o link não funcionaria num clone isolado nem no GitHub). `scripts/test-check-doc-links.sh` aprova os documentos versionados e exige recusa de um link quebrado, um link para fora do repositório e uma âncora inexistente, em pastas temporárias.
 
 ## Recomendação de limpeza (DEV-043)
 
