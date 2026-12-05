@@ -69,7 +69,7 @@ Você chega à tela **Sua conta**, com:
 - **Saldo disponível:** o crédito inicial da preparação, como R$ 100,00;
 - **Situação:** Ativa;
 - **Extrato:** o crédito educacional inicial;
-- os atalhos para PIX, chaves, PIX Automático e notificações, explicados na parte 2.
+- os atalhos para PIX, chaves, PIX Automático e notificações, explicados a partir de [Conta e extrato](07-conta-e-extrato.md).
 
 Pronto: o ambiente está em uso. Para voltar como facilitador, clique em **Sair** e entre de novo pelo **Sou facilitador**.
 

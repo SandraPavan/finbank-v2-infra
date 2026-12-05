@@ -32,7 +32,7 @@ Como **facilitador**:
 - conferir a integridade dos saldos;
 - acompanhar o PIX Automático da turma.
 
-Esta parte do guia mostra só o primeiro uso. As funcionalidades em detalhe ficam na parte 2, em preparação.
+A parte 1 do guia mostra o primeiro uso. As funcionalidades em detalhe estão na parte 2, a partir de [Conta e extrato](07-conta-e-extrato.md).
 
 ## O que é simulado
 

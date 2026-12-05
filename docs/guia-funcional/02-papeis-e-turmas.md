@@ -21,7 +21,7 @@ Administra turmas pela tela, em `http://127.0.0.1:18080/facilitador`. Depois de 
 - **Clientes:** a lista de clientes, a conta de cada um, bloqueio e crédito educacional. Também emite credencial temporária para um cliente que esqueceu a senha.
 - **Solicitações:** pedidos de abertura de conta, para aprovar ou rejeitar.
 - **Configurações da turma:** aprovação de novas contas, código de inscrição e data do ambiente.
-- **Integridade**, **Modo educacional** e **PIX Automático:** explicados na parte 2 do guia.
+- **Integridade**, **Modo educacional** e **PIX Automático:** veja [Integridade](12-integridade.md), [Modo educacional](13-modo-educacional.md) e [PIX Automático](10-pix-automatico.md#visão-do-facilitador).
 
 O facilitador não faz PIX pelos clientes e não vê as senhas deles.
 
@@ -41,7 +41,7 @@ Usa a própria conta. Entra pelo endereço da turma, `http://127.0.0.1:18080/t/<
 Há três caminhos:
 
 1. **Turma preparada pela tela:** o facilitador cria uma turma nova com clientes prontos, cada um com conta, crédito inicial e credencial temporária. É o caminho do [primeiro acesso](05-primeiro-acesso.md).
-2. **Solicitação de abertura:** a pessoa usa "Abrir conta" na tela de entrada da turma, e a solicitação é aprovada conforme a política escolhida pelo facilitador. Detalhes na parte 2.
+2. **Solicitação de abertura:** a pessoa usa "Abrir conta" na tela de entrada da turma, e a solicitação é aprovada conforme a política escolhida pelo facilitador. Veja [Abrir conta por solicitação](07-conta-e-extrato.md#abrir-conta-por-solicitação).
 3. **Linha de comando:** o operador cria um cliente com `scripts/admin.sh customer create`. Esse cliente entra, mas ainda não tem conta.
 
 Próximo: [Regras gerais](03-regras-gerais.md).

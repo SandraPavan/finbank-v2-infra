@@ -17,9 +17,19 @@ Leia na ordem na primeira vez. Depois, use o índice para voltar ao que precisar
 5. [Primeiro acesso](05-primeiro-acesso.md): criar o facilitador, preparar uma turma e entrar como cliente.
 6. [Problemas comuns](06-problemas-comuns.md): o que fazer quando algo não funciona.
 
-## Parte 2: funcionalidades em detalhe (em preparação)
+## Parte 2: funcionalidades, jornadas e contratos públicos
 
-Conta, PIX por chave e por código, PIX Automático, integridade, modo educacional e contratos públicos da API. Ainda não escrita.
+7. [Conta e extrato](07-conta-e-extrato.md): abrir conta por solicitação, saldo, situação e extrato.
+8. [PIX por chave](08-pix-por-chave.md): chaves, envio, recusas, histórico e comprovante.
+9. [PIX por código](09-pix-por-codigo.md): receber e pagar com Copia e Cola ou QR Code.
+10. [PIX Automático](10-pix-automatico.md): autorizações, competências, pagamento pelo worker, notificações e visão do facilitador.
+11. [Facilitador](11-facilitador.md): clientes, conta do cliente, crédito, solicitações e configurações da turma.
+12. [Integridade](12-integridade.md): reconciliação, bloqueios e liberação.
+13. [Modo educacional](13-modo-educacional.md): a configuração educacional da turma.
+14. [Contratos públicos](14-contratos-publicos.md): OpenAPI, entrada pela API, erros, idempotência, correlação, seletores e relógio.
+15. [Observabilidade](15-observabilidade.md): a stack opcional, os dashboards, os logs e os traces.
+
+Cada funcionalidade segue o mesmo formato: para que serve, quem faz, caminho, passo a passo, regras, recusas e um quadro "Para testar", com o que vale observar.
 
 ## Glossário
 
@@ -30,4 +40,10 @@ Conta, PIX por chave e por código, PIX Automático, integridade, modo educacion
 - **Operador local:** você, quando usa a linha de comando para instalar e preparar o ambiente.
 - **Centavos:** os valores são guardados em centavos inteiros. A tela mostra reais, como R$ 10,50.
 - **Data do ambiente (data simulada):** a data de cada turma, que o facilitador pode mudar. Vencimentos e prazos usam essa data, e não a do seu computador.
+- **Chave PIX:** o identificador para receber um PIX: CPF, celular, e-mail ou chave aleatória.
+- **BR Code (Copia e Cola e QR Code):** o código de pagamento PIX, em texto ou em imagem.
+- **Competência:** cada mês de uma autorização de PIX Automático, como 2027-03.
+- **Worker:** o processo em segundo plano que paga as competências vencidas e entrega as notificações.
+- **Idempotência:** repetir o mesmo pedido não faz a operação de novo; devolve o resultado já gravado.
+- **Código para suporte (`correlationId`):** o identificador de um pedido, usado para achá-lo nos registros técnicos.
 - **Credencial temporária:** senha provisória, mostrada uma única vez, que obriga a escolher uma senha nova no primeiro uso.

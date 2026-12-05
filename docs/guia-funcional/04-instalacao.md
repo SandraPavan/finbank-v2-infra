@@ -118,6 +118,6 @@ O script só recomenda: ele lista o que o FinBank V2 deixou, mostra os comandos 
 
 ## Opcional: observabilidade
 
-Há uma stack opcional com Grafana, para ver métricas, logs e traces do ambiente. Ela não é necessária para usar o FinBank V2. Como ligar e o que ela mostra estão na seção "Stack de observabilidade" do [README deste repositório](../../README.md). O uso fica na parte 2 do guia.
+Há uma stack opcional com Grafana, para ver métricas, logs e traces do ambiente. Ela não é necessária para usar o FinBank V2. Como ligar e o que ela mostra estão na seção "Stack de observabilidade" do [README deste repositório](../../README.md). O uso está em [Observabilidade](15-observabilidade.md).
 
 Próximo: [Primeiro acesso](05-primeiro-acesso.md).
