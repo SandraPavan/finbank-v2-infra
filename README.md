@@ -2,7 +2,7 @@
 
 Ambiente local da fundação do FinBank V2 (DEV-004; papéis separados no banco na DEV-012): Docker Compose com PostgreSQL, migração, API, worker do PIX Automático (DEV-056) e web. Este repositório é público. O ambiente completo precisa só dos repositórios públicos `finbank-v2-api` e `finbank-v2-web`. Não há infraestrutura de produção; a stack local de observabilidade é opcional (DEV-062).
 
-**Para usar o FinBank V2** (o que é, instalação passo a passo e primeiro acesso), comece pelo [Guia Funcional](docs/guia-funcional/README.md). Este README traz os detalhes técnicos.
+**Para usar o FinBank V2** (o que é, instalação passo a passo e primeiro acesso), comece pelo [Guia Funcional](docs/guia-funcional/README.md). Para praticar qualidade de software com o ambiente, use o [Caderno de Desafios de QA](docs/caderno-desafios/README.md). Este README traz os detalhes técnicos.
 
 ## Convenção de checkout
 

@@ -31,6 +31,10 @@ Leia na ordem na primeira vez. Depois, use o índice para voltar ao que precisar
 
 Cada funcionalidade segue o mesmo formato: para que serve, quem faz, caminho, passo a passo, regras, recusas e um quadro "Para testar", com o que vale observar.
 
+## Depois do guia
+
+Para praticar, siga o [Caderno de Desafios de QA](../caderno-desafios/README.md): desafios com objetivo, passos, entregáveis, ajuda e critérios de conclusão, feitos com o ambiente instalado por este guia.
+
 ## Glossário
 
 - **Turma (workspace):** um grupo separado de clientes, contas e configurações. Na tela do facilitador, a lista de turmas se chama "Workspaces".
