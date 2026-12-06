@@ -11,7 +11,22 @@ Faça as trilhas na ordem.
 1. [Fundamentos](trilhas/01-fundamentos/README.md): conhecer o produto, ler regras com olhar de teste, explorar e registrar o que encontrou.
 2. [Testes funcionais](trilhas/02-testes-funcionais/README.md): técnicas de projeto de teste aplicadas a regras reais, e um cenário de ponta a ponta.
 
-As trilhas API e Automação, e o percurso Engenharia de Automação, estão em preparação.
+## Percurso Engenharia de Automação
+
+Antes, conclua a trilha Fundamentos e o desafio [TF-05](trilhas/02-testes-funcionais/TF-05.md). Depois, faça as trilhas na ordem.
+
+3. [API](trilhas/03-api/README.md): testar a API por fora, só com os contratos públicos.
+4. [Automação](trilhas/04-automacao/README.md): decidir, preparar, desenhar e começar uma automação de testes num repositório seu.
+
+A trilha Automação acompanha os módulos A a C do syllabus CTAL-TAE v2.0 (ISTQB Advanced Level Test Automation Engineering), pelos códigos dos objetivos de aprendizagem:
+
+| Módulo | Desafio | Objetivos |
+|---|---|---|
+| A: decisão e estratégia | [AUT-01](trilhas/04-automacao/AUT-01.md) | TAE-1.1.1, TAE-1.2.1, TAE-1.2.2 |
+| B: preparação | [AUT-02](trilhas/04-automacao/AUT-02.md) | TAE-2.1.1, TAE-2.1.2, TAE-2.2.1, TAE-2.2.2 |
+| C: arquitetura | [AUT-03](trilhas/04-automacao/AUT-03.md) e [AUT-04](trilhas/04-automacao/AUT-04.md) | TAE-3.1.1 a TAE-3.1.5 |
+
+**Mapeamento a conferir no syllabus CTAL-TAE v2.0.** Os códigos indicam a relação pretendida; o Caderno não reproduz o syllabus e não é material de preparação para a certificação.
 
 ## Como fazer um desafio
 
@@ -42,7 +57,7 @@ As trilhas API e Automação, e o percurso Engenharia de Automação, estão em 
 | **Intermediário** | Escolher e aplicar uma técnica de teste, justificando as escolhas. |
 | **Avançado** | Planejar sozinho, a partir de um objetivo, combinando técnicas. |
 
-Fundamentos é todo de nível iniciante. Testes funcionais começa no iniciante e vai ao intermediário.
+Fundamentos é todo de nível iniciante. Testes funcionais começa no iniciante e vai ao intermediário. API vai do intermediário ao avançado. Automação é avançada.
 
 ## Como usar a ajuda
 
@@ -68,3 +83,4 @@ Existe uma referência para facilitadores, usada em turmas acompanhadas. Ela nã
 - [Relatório de defeito](modelos/relatorio-de-defeito.md)
 - [Autoavaliação](modelos/autoavaliacao.md)
 - [Portfólio](modelos/portfolio.md)
+- [Registro de decisão](modelos/registro-de-decisao.md)

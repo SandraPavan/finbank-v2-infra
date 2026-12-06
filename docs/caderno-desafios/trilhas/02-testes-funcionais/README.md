@@ -17,3 +17,5 @@ Nesta trilha você aplica técnicas de projeto de teste a regras reais do FinBan
 Em todos os desafios desta trilha, o entregável principal é um [plano de teste](../../modelos/plano-de-teste.md) com o registro de execução. Use um relatório com o [modelo](../../modelos/relatorio-de-defeito.md) para cada divergência, dúvida ou melhoria.
 
 **Dica de ambiente:** os desafios alteram datas, bloqueiam contas e gastam saldo. Prepare uma turma nova para cada desafio, e anote o código dela no plano. Veja [Preparar uma turma nova](../../../guia-funcional/05-primeiro-acesso.md#3-preparar-uma-turma-nova-com-clientes).
+
+Próximo passo: o percurso Engenharia de Automação começa pela trilha [API](../03-api/README.md), depois do TF-05.
