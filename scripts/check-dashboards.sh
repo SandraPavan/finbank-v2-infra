@@ -27,5 +27,8 @@ checker
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 checker --rules > "$work/rules.json"
+# O promtool roda como usuário sem privilégios na imagem; no Linux, o diretório de mktemp (700) não seria legível.
+chmod 755 "$work"
+chmod 644 "$work/rules.json"
 docker run --rm --network none -v "$work:/rules:ro" --entrypoint promtool "$PROMETHEUS_IMAGE" check rules /rules/rules.json >/dev/null
 echo "sintaxe PromQL conferida pelo promtool"
