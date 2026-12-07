@@ -22,7 +22,7 @@ Use a ferramenta que preferir: curl, Postman, Insomnia, Bruno, HTTPie ou um scri
 
 - A API fica em `http://127.0.0.1:13000/api/v1`, só na sua máquina.
 - Use só o que o guia e a especificação OpenAPI mostram. Não altere o banco de dados nem o código.
-- Prepare uma turma nova para cada desafio, pela tela ([Primeiro acesso](../../../guia-funcional/05-primeiro-acesso.md#3-preparar-uma-turma-nova-com-clientes)) ou pela própria API.
+- Prepare uma turma nova para cada desafio, pela tela ([Primeiro acesso](../../../guia-funcional/05-primeiro-acesso.md#3-preparar-uma-turma-nova-com-clientes)) ou pela própria API. Para repetir um desafio com o mesmo código de turma, você também pode [reiniciar a turma](../../../guia-funcional/11-facilitador.md#reiniciar-turma).
 - Nunca guarde senhas, credenciais ou cookies no portfólio. Nos exemplos, troque valores por marcadores como `<senha>`.
 
 O entregável principal é o [plano de teste](../../modelos/plano-de-teste.md), com os pedidos que você fez e as respostas obtidas no registro de execução.

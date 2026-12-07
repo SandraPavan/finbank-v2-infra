@@ -48,7 +48,7 @@ scripts/admin.sh integrity release --alias <código-da-turma> --workspace --just
 
 O identificador da conta (`<conta>`) aparece na saída do `integrity list`. A justificativa fica registrada e aparece na tela do facilitador.
 
-A liberação não corrige nada: ela só vale quando uma reconciliação nova já dá consistente. Corrigir o banco de dados por fora da aplicação não é o caminho, porque os lançamentos não mudam e o saldo não se corrige à mão. Uma turma cuja divergência não desaparece fica bloqueada e preservada como está; para continuar o estudo, prepare uma turma nova ([Primeiro acesso](05-primeiro-acesso.md#3-preparar-uma-turma-nova-com-clientes)).
+A liberação não corrige nada: ela só vale quando uma reconciliação nova já dá consistente. Corrigir o banco de dados por fora da aplicação não é o caminho, porque os lançamentos não mudam e o saldo não se corrige à mão. Uma turma cuja divergência não desaparece fica bloqueada e preservada como está; para continuar o estudo, [reinicie a turma](11-facilitador.md#reiniciar-turma). A turma nova recebe o mesmo código e clientes novos, e a turma com a divergência fica arquivada, com a evidência intacta, para consulta.
 
 ## O que o bloqueio muda
 

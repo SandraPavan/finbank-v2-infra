@@ -70,4 +70,7 @@ Depois de muitas tentativas erradas, a tela pede para esperar: "Muitas tentativa
 
 ## Comecei errado e quero recomeçar
 
-Use o [recomeçar do zero](04-instalacao.md#6-recomeçar-do-zero). Lembre que essa operação apaga todos os dados do ambiente.
+Há dois caminhos:
+
+- **Só uma turma:** o facilitador usa [Reiniciar turma](11-facilitador.md#reiniciar-turma). A turma recomeça com o mesmo código e clientes novos; a anterior fica arquivada, para consulta. As outras turmas e o resto do ambiente não mudam.
+- **O ambiente inteiro:** use o [recomeçar do zero](04-instalacao.md#6-recomeçar-do-zero). Lembre que essa operação apaga todos os dados do ambiente.

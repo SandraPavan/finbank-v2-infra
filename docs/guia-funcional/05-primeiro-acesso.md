@@ -48,6 +48,8 @@ Toda turma preparada usa os mesmos e-mails, e cada turma tem os seus próprios c
 
 Clique em **Ir para a turma** para ver a lista de clientes da turma nova. Você já é o facilitador dela.
 
+Para recomeçar esta mesma turma depois, com clientes novos e o mesmo código, não é preciso preparar outra: use [Reiniciar turma](11-facilitador.md#reiniciar-turma).
+
 ## 4. Entrar como cliente
 
 1. No topo da tela, clique em **Sair**.

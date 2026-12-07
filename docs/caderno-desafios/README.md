@@ -75,7 +75,7 @@ Existe uma referência para facilitadores, usada em turmas acompanhadas. Ela nã
 - **O sistema funciona como o guia descreve.** O objetivo é testar com método. Se algo diferir do guia, registre com o [relatório de defeito](modelos/relatorio-de-defeito.md): pode ser um defeito, uma dúvida ou uma melhoria.
 - **Use só a tela, a linha de comando do operador e o que o guia mostra.** Não altere o banco de dados nem o código da aplicação.
 - **Dados fictícios sempre.** E-mails terminados em `@example.test`, nomes inventados e CPFs inventados por você. Nunca use dados de pessoas reais.
-- **Ambiente seu.** Os desafios usam a sua instalação. Se algo der errado, [recomece do zero](../guia-funcional/04-instalacao.md#6-recomeçar-do-zero).
+- **Ambiente seu.** Os desafios usam a sua instalação. Se algo der errado numa turma, [reinicie a turma](../guia-funcional/11-facilitador.md#reiniciar-turma); se for o ambiente inteiro, [recomece do zero](../guia-funcional/04-instalacao.md#6-recomeçar-do-zero).
 
 ## Modelos
 
