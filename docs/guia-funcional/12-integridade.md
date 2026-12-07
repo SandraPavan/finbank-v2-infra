@@ -42,11 +42,13 @@ O facilitador não libera bloqueios. Só o operador libera, pela linha de comand
 ```sh
 scripts/admin.sh reconcile --alias <código-da-turma>          # reconcilia e bloqueia o que estiver divergente
 scripts/admin.sh integrity list --alias <código-da-turma>     # lista os bloqueios
-scripts/admin.sh integrity release --alias <código-da-turma> --account <conta> --justification "Conferido e corrigido"
-scripts/admin.sh integrity release --alias <código-da-turma> --workspace --justification "Conferido e corrigido"
+scripts/admin.sh integrity release --alias <código-da-turma> --account <conta> --justification "Reconciliação nova sem divergência"
+scripts/admin.sh integrity release --alias <código-da-turma> --workspace --justification "Reconciliação nova sem divergência"
 ```
 
 O identificador da conta (`<conta>`) aparece na saída do `integrity list`. A justificativa fica registrada e aparece na tela do facilitador.
+
+A liberação não corrige nada: ela só vale quando uma reconciliação nova já dá consistente. Corrigir o banco de dados por fora da aplicação não é o caminho, porque os lançamentos não mudam e o saldo não se corrige à mão. Uma turma cuja divergência não desaparece fica bloqueada e preservada como está; para continuar o estudo, prepare uma turma nova ([Primeiro acesso](05-primeiro-acesso.md#3-preparar-uma-turma-nova-com-clientes)).
 
 ## O que o bloqueio muda
 

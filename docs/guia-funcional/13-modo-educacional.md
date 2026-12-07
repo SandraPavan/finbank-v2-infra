@@ -22,7 +22,7 @@ A seção **Valendo agora** mostra:
 Na seção **Mudar**, em **O que vale na turma**, há quatro opções:
 
 - **Padrão, sem defeitos:** volta ao comportamento descrito neste guia.
-- **A opção que pede um código:** ativa a configuração ligada a um código que vem do material de estudo ou do facilitador. Preencha o código no campo que aparece; ele tem de 8 a 32 letras, números ou hífen.
+- **Laboratório por código:** ativa a configuração ligada a um código que vem do material de estudo ou do facilitador. Preencha o campo **Código do laboratório**, que aparece com a opção; o código tem de 8 a 32 letras, números ou hífen.
 - **Todos os permitidos neste ambiente:** pede confirmação ("Ativar todos os defeitos permitidos?") e vale para todos os participantes da turma até a volta ao padrão.
 - **Seleção controlada:** escolha item a item, entre os disponíveis no ambiente, identificados por códigos que não descrevem o comportamento. Sem itens disponíveis, a tela mostra "Nenhum defeito disponível neste ambiente."
 

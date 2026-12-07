@@ -5,7 +5,7 @@
 - **Trilha:** Automação
 - **Nível:** avançado
 - **Módulo:** C, arquitetura
-- **Objetivos CTAL-TAE:** TAE-3.1.1 a TAE-3.1.5 (mapeamento a conferir no syllabus)
+- **Objetivos CTAL-TAE:** TAE-3.1.1 a TAE-3.1.5
 
 ## Objetivo
 

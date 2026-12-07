@@ -29,7 +29,7 @@ O resultado depende da política da turma, escolhida pelo facilitador em "Config
 - O telefone tem DDD e 10 ou 11 dígitos. Com 11, começa por 9 (celular).
 - É preciso ter 18 anos completos na **data do ambiente** da turma, e não na data do seu computador.
 - CPF e e-mail não se repetem na mesma turma, entre solicitações não rejeitadas e clientes.
-- Código de inscrição: turma **Compartilhada** sempre exige. Turma **Individual** só exige quando o facilitador gerou um código que está valendo; sem código vigente, aceita o pedido sem código. Um código informado e errado é sempre recusado.
+- Código de inscrição: turma **Compartilhada** sempre exige. Turma **Individual** só exige quando o facilitador gerou um código que está valendo; sem código vigente, aceita o pedido sem código. Um código informado e errado é sempre recusado. O código não diferencia maiúsculas de minúsculas e pode ser digitado com ou sem os hífens.
 - A senha segue a regra de sempre: de 12 a 128 caracteres.
 
 **Recusas que a tela mostra:**
@@ -39,7 +39,7 @@ O resultado depende da política da turma, escolhida pelo facilitador em "Config
 - "Já existe uma solicitação ou cliente com este CPF nesta turma." (ou com este e-mail)
 - "Informe o código de inscrição passado pelo facilitador." e "Código de inscrição inválido."
 
-**Para testar:** a fronteira dos 18 anos em relação à data do ambiente, os formatos aceitos de CPF e telefone, a repetição de CPF e e-mail, a diferença entre as políticas automática e manual, e o código de inscrição nas duas modalidades.
+**Para testar:** a fronteira dos 18 anos em relação à data do ambiente, os formatos aceitos de CPF e telefone, a repetição de CPF e e-mail, a diferença entre as políticas automática e manual, e o código de inscrição nas duas modalidades, inclusive em minúsculas e sem hífens.
 
 ## Sua conta
 

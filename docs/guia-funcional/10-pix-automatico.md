@@ -52,7 +52,7 @@ O **Detalhes** de uma autorização mostra a descrição, o seu papel, a outra p
 
 **Situações da autorização:** **Aguardando decisão do pagador**, **Ativa**, **Rejeitada**, **Cancelada** e **Expirada**.
 
-- **Cancelar autorização:** qualquer uma das partes pode cancelar uma autorização ativa. As competências ainda não pagas são canceladas; os pagamentos já feitos não são estornados.
+- **Cancelar autorização:** enquanto a solicitação aguarda a decisão do pagador, só quem recebe pode cancelá-la; o pagador, nesse momento, rejeita. Depois de ativa, qualquer uma das partes pode cancelar. As competências ainda não pagas são canceladas; os pagamentos já feitos não são estornados.
 - **Expiração:** quando o facilitador avança a data do ambiente, expiram as solicitações cuja data inicial passou sem decisão e as autorizações cuja data final passou. Voltar a data não reativa nada.
 
 A lista do PIX Automático filtra por **Papel** (**Você recebe** ou **Você paga**) e por **Situação**.
@@ -114,6 +114,6 @@ O facilitador acompanha, mas não aprova nem paga pelos clientes.
 - **Competências da turma:** com filtro por **Situação**, mostrando **Competência**, **Cobrança** (de qual e-mail para qual), **Vencimento**, **Valor**, **Situação** e **Tentativas técnicas**.
 - **Nova série:** aparece numa competência suspensa por falha técnica (por exemplo, "Suspensa: tentativas esgotadas."). Pede uma nova tentativa pelas mesmas regras, que pode terminar paga ou não paga.
 
-**Para testar:** os limites dos termos (dia 31 em fevereiro, data inicial no passado, limite abaixo do valor padrão), a aprovação com limite fora da faixa, o ajuste acima do limite, saldo insuficiente no vencimento, cancelamento antes e depois de um pagamento, avanço e retrocesso da data, pausa durante o vencimento e as notificações de cada parte.
+**Para testar:** os limites dos termos (dia 31 em fevereiro, data inicial no passado, limite abaixo do valor padrão), a aprovação com limite fora da faixa, o ajuste acima do limite, saldo insuficiente no vencimento, cancelamento por cada parte, antes da decisão e depois de um pagamento, avanço e retrocesso da data, pausa durante o vencimento e as notificações de cada parte.
 
 Próximo: [Facilitador](11-facilitador.md).

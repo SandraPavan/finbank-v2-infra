@@ -34,7 +34,7 @@ Usa a própria conta. Entra pelo endereço da turma, `http://127.0.0.1:18080/t/<
 - Cada turma tem um código (alias), como `turma-exemplo`: de 3 a 40 letras minúsculas, números ou hífens.
 - Clientes, contas, chaves PIX e configurações pertencem a uma turma.
 - **Isolamento:** o que acontece numa turma não aparece em outra. Um cliente só entra na turma em que foi cadastrado. Um facilitador só administra as turmas a que está vinculado. Um pagamento só vai para uma conta da mesma turma.
-- O mesmo e-mail pode existir em turmas diferentes, como pessoas diferentes.
+- O mesmo e-mail pode existir em turmas diferentes, como pessoas diferentes. As turmas preparadas usam sempre os mesmos e-mails (`ana@example.test`, `bruno@example.test`…): a Ana de uma turma e a Ana de outra são clientes diferentes, cada uma com conta, saldo e senha próprios. No login, o código da turma diz em qual se entra.
 
 ## Como uma pessoa vira cliente
 

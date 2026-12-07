@@ -5,7 +5,7 @@
 - **Trilha:** Automação
 - **Nível:** avançado
 - **Módulo:** A, decisão e estratégia
-- **Objetivos CTAL-TAE:** TAE-1.1.1, TAE-1.2.1, TAE-1.2.2 (mapeamento a conferir no syllabus)
+- **Objetivos CTAL-TAE:** TAE-1.1.1, TAE-1.2.1, TAE-1.2.2
 
 ## Objetivo
 
@@ -27,12 +27,13 @@ Decidir, com argumentos, se e o que automatizar nos testes do FinBank V2. Automa
    - o nível mais adequado: API, tela ou ponta a ponta.
 4. Escolha o **escopo**: o que entra na primeira versão, o que fica para depois e o que não deve ser automatizado, com o motivo.
 5. Faça a **análise de viabilidade**: benefícios esperados, custos, riscos (por exemplo, testes instáveis, dados que se acumulam, processos assíncronos como o PIX Automático) e o que o FinBank V2 oferece para tornar a automação possível.
-6. Liste **ferramentas candidatas** para cada nível (sem escolher ainda: a escolha é no AUT-02).
-7. Registre as decisões principais com o modelo de registro de decisão.
+6. Descreva o **ciclo de vida**: como o FinBank V2 é desenvolvido (por exemplo, uma história de cada vez, com entregas curtas) e o que isso muda na automação. Diga quando os testes automatizados são escritos, em que momento rodam e o que acontece com eles quando uma história muda o comportamento. Compare com o que mudaria num desenvolvimento sequencial, com uma única entrega no fim.
+7. Liste **ferramentas candidatas** para cada nível (sem escolher ainda: a escolha é no AUT-02).
+8. Registre as decisões principais com o modelo de registro de decisão.
 
 ## Entregáveis
 
-- `decisao-automacao.md`: objetivo, candidatos avaliados, escopo, viabilidade e ferramentas candidatas.
+- `decisao-automacao.md`: objetivo, candidatos avaliados, escopo, viabilidade, ciclo de vida e ferramentas candidatas.
 - `decisoes/RD-01.md` (e outros): com o [modelo de registro de decisão](../../modelos/registro-de-decisao.md).
 - `autoavaliacao.md`: com o [modelo de autoavaliação](../../modelos/autoavaliacao.md).
 
@@ -56,6 +57,7 @@ Lembre da pirâmide de testes: muitos testes rápidos nas camadas de baixo (API)
 - Pelo menos dez candidatos avaliados com os critérios do passo 3.
 - O escopo separa agora, depois e não, com motivo em cada caso.
 - A viabilidade traz benefícios, custos e riscos específicos do FinBank V2.
+- O ciclo de vida diz quando os testes são escritos e rodam, e compara com um desenvolvimento sequencial.
 - Pelo menos duas ferramentas candidatas por nível escolhido.
 - Pelo menos um registro de decisão.
 - A autoavaliação está preenchida.

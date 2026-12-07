@@ -26,7 +26,7 @@ A trilha Automação acompanha os módulos A a C do syllabus CTAL-TAE v2.0 (ISTQ
 | B: preparação | [AUT-02](trilhas/04-automacao/AUT-02.md) | TAE-2.1.1, TAE-2.1.2, TAE-2.2.1, TAE-2.2.2 |
 | C: arquitetura | [AUT-03](trilhas/04-automacao/AUT-03.md) e [AUT-04](trilhas/04-automacao/AUT-04.md) | TAE-3.1.1 a TAE-3.1.5 |
 
-**Mapeamento a conferir no syllabus CTAL-TAE v2.0.** Os códigos indicam a relação pretendida; o Caderno não reproduz o syllabus e não é material de preparação para a certificação.
+**Referência de estudo baseada no syllabus CTAL-TAE v2.0.** O Caderno não é material oficial nem credenciado pelo ISTQB ou pelo BSTQB, não reproduz o syllabus e não substitui a preparação para a certificação. Ele cita só os códigos dos objetivos, conferidos no syllabus v2.0; leia o objetivo de cada código no próprio syllabus.
 
 ## Como fazer um desafio
 

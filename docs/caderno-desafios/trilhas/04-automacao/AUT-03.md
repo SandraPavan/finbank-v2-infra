@@ -5,7 +5,7 @@
 - **Trilha:** Automação
 - **Nível:** avançado
 - **Módulo:** C, arquitetura
-- **Objetivos CTAL-TAE:** TAE-3.1.1 a TAE-3.1.5 (mapeamento a conferir no syllabus)
+- **Objetivos CTAL-TAE:** TAE-3.1.1 a TAE-3.1.5
 
 ## Objetivo
 
@@ -28,12 +28,13 @@ Desenhar a solução de automação antes de crescer: como o código se organiza
 4. **Configuração.** Decida como mudar endereço, portas e credenciais sem mudar o código.
 5. **Esperas e assincronia.** Decida como esperar por condições (um texto na tela, uma competência paga pelo worker) sem esperas de tempo fixo.
 6. **Relatórios e diagnóstico.** Decida o que o relatório mostra e o que fica registrado quando um teste falha (pedido, resposta, `correlationId`, imagem da tela).
-7. **Registre** as decisões com o modelo de registro de decisão.
-8. Faça um **diagrama** da arquitetura.
+7. **Abordagem e padrões.** Escolha a abordagem de escrita dos scripts (linear, estruturada, orientada a dados, orientada a palavras-chave, BDD ou TDD) e diga por que ela serve ao seu projeto, e por que as outras não. Diga também quais padrões de projeto você usa e onde (por exemplo, page object para as telas ou uma fachada para as ações de negócio).
+8. **Registre** as decisões com o modelo de registro de decisão.
+9. Faça um **diagrama** da arquitetura.
 
 ## Entregáveis
 
-- `arquitetura.md`: as decisões dos passos 1 a 6 e o diagrama (texto, imagem ou Mermaid).
+- `arquitetura.md`: as decisões dos passos 1 a 7 e o diagrama (texto, imagem ou Mermaid).
 - `decisoes/RD-xx.md`: com o [modelo](../../modelos/registro-de-decisao.md).
 - A estrutura de pastas criada no seu repositório, mesmo que ainda vazia.
 - `autoavaliacao.md`: com o [modelo de autoavaliação](../../modelos/autoavaliacao.md).
@@ -62,6 +63,7 @@ Se a resposta for "muitos" em qualquer linha, a camada que deveria absorver a mu
 - A configuração muda sem mudar o código, sem segredos versionados.
 - A estratégia de espera não usa tempo fixo.
 - O relatório e o diagnóstico de falha estão definidos.
+- A abordagem de scripts e os padrões de projeto estão escolhidos e justificados, com as alternativas descartadas.
 - Há um diagrama e registros de decisão.
 - A autoavaliação está preenchida.
 

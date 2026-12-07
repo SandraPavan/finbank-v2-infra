@@ -42,6 +42,8 @@ A forma mais rápida de ter clientes com conta e saldo é preparar uma turma nov
 
 A tela **Turma preparada** mostra uma tabela com cada cliente: nome, e-mail (como `ana@example.test`), credencial temporária e saldo inicial.
 
+Toda turma preparada usa os mesmos e-mails, e cada turma tem os seus próprios clientes ([Papéis e turmas](02-papeis-e-turmas.md#turmas)). O saldo inicial é um crédito educacional e conta no limite acumulado da conta ([Facilitador](11-facilitador.md)).
+
 **Copie as credenciais agora.** Elas não serão mostradas de novo. O botão **Copiar tudo** copia o código da turma e, para cada cliente, o e-mail e a credencial. Cada credencial serve uma vez, vale por tempo limitado (a tela mostra até quando) e obriga o cliente a escolher uma senha nova.
 
 Clique em **Ir para a turma** para ver a lista de clientes da turma nova. Você já é o facilitador dela.

@@ -5,7 +5,7 @@
 - **Trilha:** Automação
 - **Nível:** avançado
 - **Módulo:** B, preparação
-- **Objetivos CTAL-TAE:** TAE-2.1.1, TAE-2.1.2, TAE-2.2.1, TAE-2.2.2 (mapeamento a conferir no syllabus)
+- **Objetivos CTAL-TAE:** TAE-2.1.1, TAE-2.1.2, TAE-2.2.1, TAE-2.2.2
 
 ## Objetivo
 
@@ -24,7 +24,8 @@ Preparar a automação antes de construí-la: entender o quanto o FinBank V2 é 
    - como encontrar os elementos da tela: seletores `data-testid`;
    - como controlar o tempo: data do ambiente;
    - o que é assíncrono: o worker que paga competências e entrega notificações;
-   - a repetição segura: idempotência.
+   - a repetição segura: idempotência;
+   - como rodar a mesma automação em ambientes diferentes: a sua máquina, a de outra pessoa ou um ambiente preparado para um evento. O que muda de um para outro (endereço, portas, credenciais, dados, data do ambiente) e o que precisa ficar igual.
 2. **Requisitos da solução.** Escreva o que a sua automação precisa fazer e cumprir. Por exemplo:
    - rodar contra o ambiente local, com um comando;
    - criar os próprios dados a cada execução;
@@ -63,7 +64,7 @@ Dê notas de 1 a 5 e multiplique pelo peso. Se o total contrariar a sua intuiç�
 
 ## Critérios de conclusão
 
-- A testabilidade cobre os seis aspectos do passo 1, com uma forma de lidar com cada dificuldade.
+- A testabilidade cobre os sete aspectos do passo 1, com uma forma de lidar com cada dificuldade.
 - Os requisitos são verificáveis.
 - A matriz compara pelo menos duas ferramentas por nível, com critérios ligados aos requisitos e pesos.
 - Há uma prova de conceito com as finalistas.

@@ -13,7 +13,7 @@ Nesta trilha você constrói, num repositório seu, o começo de uma solução d
 | [AUT-03: Desenhar a arquitetura](AUT-03.md) | Camadas, estrutura, dados e configuração | C | TAE-3.1.1 a TAE-3.1.5 |
 | [AUT-04: Primeiros testes](AUT-04.md) | Implementar, executar e documentar | C | TAE-3.1.1 a TAE-3.1.5 |
 
-Os códigos indicam a relação pretendida com o syllabus CTAL-TAE v2.0. **Mapeamento a conferir no syllabus.** Veja a nota no [README do Caderno](../../README.md#percurso-engenharia-de-automação).
+Os códigos foram conferidos no syllabus CTAL-TAE v2.0. O Caderno é uma referência de estudo, não material oficial: veja a nota no [README do Caderno](../../README.md#percurso-engenharia-de-automação).
 
 ## Seu projeto, suas escolhas
 

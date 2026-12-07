@@ -38,6 +38,7 @@ Regras do crédito:
 
 - É a única forma de colocar dinheiro numa conta.
 - Há um limite por crédito e um limite acumulado por conta. Os valores padrão são R$ 1.000,00 por crédito e R$ 10.000,00 por conta; a configuração está no README do `finbank-v2-api`.
+- O crédito inicial da preparação da turma também conta no acumulado: com R$ 100,00 iniciais, a conta aceita mais R$ 9.900,00 em créditos.
 - Não pode ser estornado.
 - Repetir o mesmo pedido não credita de novo: "Este crédito já tinha sido registrado; nada foi creditado de novo."
 - A seção só aparece com a conta ativa e sem bloqueio de integridade.
@@ -82,6 +83,6 @@ Regras da data:
 
 **Recusas:** "A data avança no máximo 366 dias por vez. Para ir mais longe, mude em etapas.", "Informe uma data de 01/01/2000 a 31/12/2099." e, quando outra sessão mudou a configuração antes, "Outra sessão alterou esta configuração. Mostramos o valor atual; confira e tente de novo."
 
-**Para testar:** um facilitador tentando abrir uma turma a que não está vinculado, o crédito nos limites e repetido, bloqueio e PIX ao mesmo tempo, as duas políticas de aprovação, o código de inscrição gerado, trocado e revogado, e a data do ambiente nas fronteiras e em sessões abertas ao mesmo tempo.
+**Para testar:** um facilitador tentando abrir uma turma a que não está vinculado, o crédito nos limites (somando o crédito inicial) e repetido, bloqueio e PIX ao mesmo tempo, as duas políticas de aprovação, o código de inscrição gerado, trocado e revogado, e a data do ambiente nas fronteiras e em sessões abertas ao mesmo tempo.
 
 Próximo: [Integridade](12-integridade.md).
