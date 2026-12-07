@@ -152,6 +152,26 @@ Não sobe containers nem toca volumes. Os links relativos dos arquivos Markdown,
 
 `.github/workflows/verify.yml` roda `scripts/verify.sh` a cada push para `main` e em pull request. Como o script compara o pacto da web com a cópia da API e lê os Dockerfiles e contextos de build dos dois, o workflow clona `finbank-v2-api` e `finbank-v2-web` (públicos, ramo `main`) ao lado, como na convenção de checkout. Se a web mudar o pacto antes de a API receber a cópia, a verificação fica vermelha até as duas coincidirem. Sem segredos, só com permissão de leitura e com as actions fixadas por SHA de commit. Não sobe a aplicação, não publica nem implanta nada.
 
+## Jornadas no ambiente completo (DEV-077)
+
+`scripts/stack-journeys.sh --project finbank-v2-<sufixo> --env-file /caminho/jornadas.env [--keep]` roda as jornadas `test:e2e:stack` do `finbank-v2-web` vizinho contra o Compose:
+
+1. sobe um projeto descartável novo com `up -d --build --wait`;
+2. cria a turma `turma-jornada`, o facilitador `facilitador@example.test` e o cliente `cliente@example.test` com `scripts/admin.sh` (senha pela entrada padrão);
+3. roda as jornadas com as variáveis `STACK_*` (endereço pela `WEB_HOST_PORT` do arquivo);
+4. remove containers, rede e volumes do projeto, inclusive em falha (`--keep` mantém tudo para inspeção). As imagens construídas ficam no cache local; veja a recomendação de limpeza.
+
+- **Recusas:** o projeto `finbank-v2`, nomes fora do padrão `finbank-v2-<sufixo>`, projetos que já têm containers ou volumes, arquivo de ambiente ausente e o `finbank-v2-web` sem `npm ci` e `npx cypress install`.
+- **Senha da jornada:** vem de `STACK_PASSWORD` no ambiente ou é gerada pelo script; nunca é argumento nem é impressa.
+- **Em falha:** mostra o estado dos serviços e as últimas 200 linhas dos logs da migração, da API, do worker e da web, e devolve o código de saída.
+- **Fora do `verify.sh`:** sobe containers. As jornadas trocam senhas, por isso cada execução usa um projeto novo.
+
+**Pelo GitHub, só com disparo manual:** `.github/workflows/stack.yml` ("Jornadas no ambiente completo"), na aba Actions, em **Run workflow**. Nunca roda sozinho: nem em push, nem em pull request, nem por agendamento.
+
+- **Entradas:** o ramo do `finbank-v2-api` e o do `finbank-v2-web` (padrão `main`). O ramo do infra é o escolhido no próprio botão. Ramos incompatíveis entre si fazem a execução falhar, com o aviso do Compose ou das jornadas.
+- **Execução:** clona os três repositórios públicos, instala as dependências da web e o Cypress, gera um `.env` a partir do `.env.example` com senhas aleatórias mascaradas no log e chama o script com o projeto `finbank-v2-ci`. Uma execução por vez, com teto de 45 minutos.
+- **Segurança:** sem segredos, só com permissão de leitura e com as actions fixadas por SHA de commit. As entradas só escolhem o ramo do checkout. Não publica nem implanta nada.
+
 ## Recomendação de limpeza (DEV-043)
 
 Depois das execuções locais (fim de aula, smokes, testes da API, falta de disco), veja o que o FinBank V2 deixou no Docker e o que pode ser limpo:

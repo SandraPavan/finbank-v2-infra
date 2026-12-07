@@ -1,0 +1,80 @@
+# Jornadas no ambiente completo, só com disparo manual (aba Actions, "Run workflow"). Sem segredos, sem publicação.
+# Clona os repositórios públicos finbank-v2-api e finbank-v2-web ao lado, gera um .env com senhas aleatórias e roda
+# scripts/stack-journeys.sh: Compose num projeto descartável, facilitador e cliente pela linha de comando do operador,
+# as jornadas test:e2e:stack do finbank-v2-web e a remoção do projeto, inclusive em falha.
+name: Jornadas no ambiente completo
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_ref:
+        description: Ramo do finbank-v2-api
+        type: string
+        default: main
+      web_ref:
+        description: Ramo do finbank-v2-web
+        type: string
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stack
+  cancel-in-progress: false
+
+jobs:
+  journeys:
+    name: jornadas (Compose descartável)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: finbank-v2-infra
+          persist-credentials: false
+      # As entradas do disparo só vão para o ref do checkout, nunca para um comando.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/finbank-v2-api
+          ref: ${{ inputs.api_ref }}
+          path: finbank-v2-api
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/finbank-v2-web
+          ref: ${{ inputs.web_ref }}
+          path: finbank-v2-web
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: finbank-v2-web/.nvmrc
+          cache: npm
+          cache-dependency-path: finbank-v2-web/package-lock.json
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('finbank-v2-web/package-lock.json') }}
+      - run: npm ci
+        working-directory: finbank-v2-web
+      # O npm 11 bloqueia o install script do Cypress; o binário é instalado à parte.
+      - run: npx cypress install
+        working-directory: finbank-v2-web
+      - name: .env fictício com senhas aleatórias, mascaradas no log
+        working-directory: finbank-v2-infra
+        run: |
+          umask 077
+          database="$(openssl rand -hex 24)"
+          runtime="$(openssl rand -hex 24)"
+          grafana="$(openssl rand -hex 24)"
+          journey="$(openssl rand -hex 24)"
+          for value in "$database" "$runtime" "$grafana" "$journey"; do
+            echo "::add-mask::$value"
+          done
+          sed -e "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$database/" \
+            -e "s/^RUNTIME_DB_PASSWORD=.*/RUNTIME_DB_PASSWORD=$runtime/" \
+            -e "s/^OBS_GRAFANA_ADMIN_PASSWORD=.*/OBS_GRAFANA_ADMIN_PASSWORD=$grafana/" \
+            .env.example >"$RUNNER_TEMP/stack.env"
+          echo "STACK_PASSWORD=$journey" >>"$GITHUB_ENV"
+      - run: scripts/stack-journeys.sh --project finbank-v2-ci --env-file "$RUNNER_TEMP/stack.env"
+        working-directory: finbank-v2-infra
