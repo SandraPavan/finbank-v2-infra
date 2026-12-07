@@ -1,0 +1,38 @@
+# Verificação a cada push para main e pull request. Sem segredos.
+# scripts/verify.sh compara o pacto da web com a cópia da API e lê os Dockerfiles e contextos de build dos dois,
+# por isso os repositórios públicos finbank-v2-api e finbank-v2-web (ramo main) são clonados ao lado, como localmente.
+name: Verificação
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify (Compose, scripts, contrato, painéis, links)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: finbank-v2-infra
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/finbank-v2-api
+          ref: main
+          path: finbank-v2-api
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.repository_owner }}/finbank-v2-web
+          ref: main
+          path: finbank-v2-web
+      - run: scripts/verify.sh
+        working-directory: finbank-v2-infra

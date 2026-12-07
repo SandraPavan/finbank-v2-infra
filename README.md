@@ -148,6 +148,10 @@ scripts/verify.sh   # contrato web → API idêntico nos dois repositórios, com
 
 Não sobe containers nem toca volumes. Os links relativos dos arquivos Markdown, inclusive os do Guia Funcional, são conferidos por `scripts/check-doc-links.sh` (DEV-067), na mesma imagem Node, sem rede: destino inexistente, âncora sem título correspondente e link para fora deste repositório são recusados (outros repositórios são citados em texto, porque o link não funcionaria num clone isolado nem no GitHub). `scripts/test-check-doc-links.sh` aprova os documentos versionados e exige recusa de um link quebrado, um link para fora do repositório e uma âncora inexistente, em pastas temporárias.
 
+## Integração contínua (DEV-074)
+
+`.github/workflows/verify.yml` roda `scripts/verify.sh` a cada push para `main` e em pull request. Como o script compara o pacto da web com a cópia da API e lê os Dockerfiles e contextos de build dos dois, o workflow clona `finbank-v2-api` e `finbank-v2-web` (públicos, ramo `main`) ao lado, como na convenção de checkout. Se a web mudar o pacto antes de a API receber a cópia, a verificação fica vermelha até as duas coincidirem. Sem segredos, só com permissão de leitura e com as actions fixadas por SHA de commit. Não sobe a aplicação, não publica nem implanta nada.
+
 ## Recomendação de limpeza (DEV-043)
 
 Depois das execuções locais (fim de aula, smokes, testes da API, falta de disco), veja o que o FinBank V2 deixou no Docker e o que pode ser limpo:
