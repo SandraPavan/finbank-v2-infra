@@ -11,6 +11,11 @@ Faça as trilhas na ordem.
 1. [Fundamentos](trilhas/01-fundamentos/README.md): conhecer o produto, ler regras com olhar de teste, explorar e registrar o que encontrou.
 2. [Testes funcionais](trilhas/02-testes-funcionais/README.md): técnicas de projeto de teste aplicadas a regras reais, e um cenário de ponta a ponta.
 
+Depois, as trilhas de análise, também na ordem:
+
+5. [Refinamento](trilhas/05-refinamento/README.md): transformar regras e propostas em histórias e critérios de aceite testáveis, e pensar na testabilidade antes do código.
+6. [Estratégia e riscos](trilhas/06-estrategia-riscos/README.md): decidir o que testar e quanto, a partir dos riscos, com tempo limitado e diante de uma mudança.
+
 ## Percurso Engenharia de Automação
 
 Antes, conclua a trilha Fundamentos e o desafio [TF-05](trilhas/02-testes-funcionais/TF-05.md). Depois, faça as trilhas na ordem.
@@ -57,7 +62,7 @@ A trilha Automação acompanha os módulos A a C do syllabus CTAL-TAE v2.0 (ISTQ
 | **Intermediário** | Escolher e aplicar uma técnica de teste, justificando as escolhas. |
 | **Avançado** | Planejar sozinho, a partir de um objetivo, combinando técnicas. |
 
-Fundamentos é todo de nível iniciante. Testes funcionais começa no iniciante e vai ao intermediário. API vai do intermediário ao avançado. Automação é avançada.
+Fundamentos é todo de nível iniciante. Testes funcionais começa no iniciante e vai ao intermediário. API vai do intermediário ao avançado. Automação é avançada. Refinamento é intermediário. Estratégia e riscos vai do intermediário ao avançado.
 
 ## Como usar a ajuda
 
@@ -84,3 +89,6 @@ Existe uma referência para facilitadores, usada em turmas acompanhadas. Ela nã
 - [Autoavaliação](modelos/autoavaliacao.md)
 - [Portfólio](modelos/portfolio.md)
 - [Registro de decisão](modelos/registro-de-decisao.md)
+- [História e critérios de aceite](modelos/historia-e-criterios.md)
+- [Matriz de riscos](modelos/matriz-de-riscos.md)
+- [Estratégia de teste](modelos/estrategia-de-teste.md)

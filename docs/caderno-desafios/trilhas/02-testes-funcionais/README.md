@@ -18,4 +18,4 @@ Em todos os desafios desta trilha, o entregável principal é um [plano de teste
 
 **Dica de ambiente:** os desafios alteram datas, bloqueiam contas e gastam saldo. Prepare uma turma nova para cada desafio, e anote o código dela no plano. Veja [Preparar uma turma nova](../../../guia-funcional/05-primeiro-acesso.md#3-preparar-uma-turma-nova-com-clientes). Para repetir um desafio com o mesmo código de turma, você também pode [reiniciar a turma](../../../guia-funcional/11-facilitador.md#reiniciar-turma): clientes novos, e a turma usada fica arquivada para consulta.
 
-Próximo passo: o percurso Engenharia de Automação começa pela trilha [API](../03-api/README.md), depois do TF-05.
+Próximo passo: no percurso Engenharia de Qualidade, siga para a trilha [Refinamento](../05-refinamento/README.md). O percurso Engenharia de Automação começa pela trilha [API](../03-api/README.md), depois do TF-05.
