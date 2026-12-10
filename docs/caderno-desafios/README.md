@@ -23,13 +23,23 @@ Antes, conclua a trilha Fundamentos e o desafio [TF-05](trilhas/02-testes-funcio
 3. [API](trilhas/03-api/README.md): testar a API por fora, só com os contratos públicos.
 4. [Automação](trilhas/04-automacao/README.md): decidir, preparar, desenhar e começar uma automação de testes num repositório seu.
 
-A trilha Automação acompanha os módulos A a C do syllabus CTAL-TAE v2.0 (ISTQB Advanced Level Test Automation Engineering), pelos códigos dos objetivos de aprendizagem:
+Depois, as trilhas que fecham o percurso, também na ordem:
+
+9. [CI/CD](trilhas/09-ci-cd/README.md): rodar a automação em etapas, sem supervisão, e barrar o que não pode seguir.
+10. [Projeto integrador](trilhas/10-projeto-integrador/README.md): conduzir a automação como um projeto, do piloto à apresentação.
+
+O percurso acompanha, nas trilhas 4, 9 e 10, o syllabus CTAL-TAE v2.0 (ISTQB Advanced Level Test Automation Engineering), pelos códigos dos objetivos de aprendizagem:
 
 | Módulo | Desafio | Objetivos |
 |---|---|---|
 | A: decisão e estratégia | [AUT-01](trilhas/04-automacao/AUT-01.md) | TAE-1.1.1, TAE-1.2.1, TAE-1.2.2 |
 | B: preparação | [AUT-02](trilhas/04-automacao/AUT-02.md) | TAE-2.1.1, TAE-2.1.2, TAE-2.2.1, TAE-2.2.2 |
 | C: arquitetura | [AUT-03](trilhas/04-automacao/AUT-03.md) e [AUT-04](trilhas/04-automacao/AUT-04.md) | TAE-3.1.1 a TAE-3.1.5 |
+| D: CI/CD | [CI-01](trilhas/09-ci-cd/CI-01.md), [CI-02](trilhas/09-ci-cd/CI-02.md) e [CI-03](trilhas/09-ci-cd/CI-03.md) | TAE-5.1.1 a TAE-5.1.3 |
+| E: projeto integrador | [PI-01](trilhas/10-projeto-integrador/PI-01.md) | TAE-4.1.1, TAE-4.2.1, TAE-4.3.1 |
+| E: projeto integrador | [PI-02](trilhas/10-projeto-integrador/PI-02.md) | TAE-6.1.1 a TAE-6.1.3 |
+| E: projeto integrador | [PI-03](trilhas/10-projeto-integrador/PI-03.md) | TAE-7.1.1 a TAE-7.1.4 |
+| E: projeto integrador | [PI-04](trilhas/10-projeto-integrador/PI-04.md) | TAE-8.1.1 a TAE-8.1.4 |
 
 **Referência de estudo baseada no syllabus CTAL-TAE v2.0.** O Caderno não é material oficial nem credenciado pelo ISTQB ou pelo BSTQB, não reproduz o syllabus e não substitui a preparação para a certificação. Ele cita só os códigos dos objetivos, conferidos no syllabus v2.0; leia o objetivo de cada código no próprio syllabus.
 
@@ -69,7 +79,7 @@ Para quem vem de qualquer um dos dois percursos. Cada trilha diz o que pede ante
 | **Intermediário** | Escolher e aplicar uma técnica de teste, justificando as escolhas. |
 | **Avançado** | Planejar sozinho, a partir de um objetivo, combinando técnicas. |
 
-Fundamentos é todo de nível iniciante. Testes funcionais começa no iniciante e vai ao intermediário. API vai do intermediário ao avançado. Automação é avançada. Refinamento é intermediário. Estratégia e riscos vai do intermediário ao avançado, e Observabilidade também. Qualidade avançada é avançada.
+Fundamentos é todo de nível iniciante. Testes funcionais começa no iniciante e vai ao intermediário. API vai do intermediário ao avançado. Automação é avançada. Refinamento é intermediário. Estratégia e riscos vai do intermediário ao avançado, e Observabilidade também. Qualidade avançada, CI/CD e Projeto integrador são avançadas.
 
 ## Como usar a ajuda
 
@@ -101,3 +111,4 @@ Existe uma referência para facilitadores, usada em turmas acompanhadas. Ela nã
 - [Estratégia de teste](modelos/estrategia-de-teste.md)
 - [Relatório de incidente](modelos/relatorio-de-incidente.md)
 - [Relatório de carga](modelos/relatorio-de-carga.md)
+- [Relatório de automação](modelos/relatorio-de-automacao.md)

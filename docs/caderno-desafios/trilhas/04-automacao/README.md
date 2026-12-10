@@ -23,8 +23,8 @@ Os códigos foram conferidos no syllabus CTAL-TAE v2.0. O Caderno é uma referê
 - **Não copie** testes, fixtures, funções auxiliares, scripts ou comandos internos dos repositórios do FinBank V2. Ler o código para entender o produto é permitido; a sua solução precisa ser sua.
 - **Não altere** o banco de dados nem o código da aplicação.
 - **Credenciais fictícias e fora do código:** use variáveis de ambiente ou um arquivo local que o Git ignore. Nunca publique senhas ou o `.env`.
-- **CI é opcional.** Se usar, não dependa de serviços externos para rodar a aplicação: os testes rodam contra o ambiente local.
+- **CI é opcional nesta trilha;** a trilha [CI/CD](../09-ci-cd/README.md) cuida dela. Se usar, não dependa de serviços externos para rodar a aplicação: os testes rodam contra o ambiente local.
 
 Use o [registro de decisão](../../modelos/registro-de-decisao.md) para as decisões importantes de cada desafio.
 
-Depois desta trilha, veja as [trilhas avançadas](../../README.md#trilhas-avançadas).
+Próxima trilha: [CI/CD](../09-ci-cd/README.md). Se preferir, veja antes as [trilhas avançadas](../../README.md#trilhas-avançadas).
