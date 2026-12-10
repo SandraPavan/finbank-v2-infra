@@ -38,7 +38,7 @@ Os painéis cobrem o período escolhido no canto superior do Grafana. Confira se
 
 ## Ajuda 2
 
-Monte uma tabela com quatro colunas: ação, horário, o que eu previ e o que o painel mostrou. Para explicar uma diferença, pense em como um painel conta: ele não lista cada ação, ele compara medições feitas de tempos em tempos. O que acontece com a primeira medição de todas? E com várias ações entre duas medições?
+Monte uma tabela com quatro colunas: ação, horário, o que eu previ e o que o painel mostrou. Para explicar uma diferença, pense em como um painel conta: ele não lista cada ação, ele compara medições feitas de tempos em tempos. Quanto tempo uma ação leva para aparecer? E, se as medições não caem exatamente nas pontas do período escolhido, o número é contado ou estimado?
 
 ## Critérios de conclusão
 

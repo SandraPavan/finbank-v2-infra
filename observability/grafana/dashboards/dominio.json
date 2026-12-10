@@ -71,7 +71,7 @@
       "transparent": true,
       "options": {
         "mode": "markdown",
-        "content": "**Totais de todas as turmas, no tempo real.** Valores em reais e dados por turma, cliente ou pagamento não existem como métrica; a investigação de um caso usa logs e traces. Cada série aparece depois da primeira operação do tipo. Métrica não substitui o extrato, a auditoria nem a reconciliação."
+        "content": "**Totais de todas as turmas, no tempo real.** Valores em reais e dados por turma, cliente ou pagamento não existem como métrica; a investigação de um caso usa logs e traces. As contagens são estimativas, calculadas a partir de medições periódicas; as barras mostram só o que ocorreu no período. Métrica não substitui o extrato, a auditoria nem a reconciliação."
       },
       "id": 1,
       "gridPos": {
@@ -446,7 +446,8 @@
               }
             ]
           },
-          "noValue": "sem dados",
+          "noValue": "nenhum no período, ou sem dados",
+          "displayName": "${__series.name}",
           "decimals": 0
         },
         "overrides": []
@@ -472,7 +473,7 @@
             "type": "prometheus",
             "uid": "finbank-prometheus"
           },
-          "expr": "sum by (finbank_reason) (increase(finbank_pix_payments_total{finbank_result=\"REJECTED\",deployment_environment_name=~\"$ambiente\"}[$__range]))",
+          "expr": "sum by (finbank_reason) (increase(finbank_pix_payments_total{finbank_result=\"REJECTED\",deployment_environment_name=~\"$ambiente\"}[$__range])) > 0",
           "legendFormat": "{{finbank_reason}}",
           "range": false,
           "instant": true
@@ -508,7 +509,8 @@
               }
             ]
           },
-          "noValue": "sem dados",
+          "noValue": "nenhum no período, ou sem dados",
+          "displayName": "${__series.name}",
           "decimals": 0
         },
         "overrides": []
@@ -534,7 +536,7 @@
             "type": "prometheus",
             "uid": "finbank-prometheus"
           },
-          "expr": "sum by (finbank_modality) (increase(finbank_pix_payments_total{deployment_environment_name=~\"$ambiente\"}[$__range]))",
+          "expr": "sum by (finbank_modality) (increase(finbank_pix_payments_total{deployment_environment_name=~\"$ambiente\"}[$__range])) > 0",
           "legendFormat": "{{finbank_modality}}",
           "range": false,
           "instant": true
@@ -717,7 +719,8 @@
               }
             ]
           },
-          "noValue": "sem dados",
+          "noValue": "nenhum no período, ou sem dados",
+          "displayName": "${__series.name}",
           "decimals": 0
         },
         "overrides": []
@@ -743,7 +746,7 @@
             "type": "prometheus",
             "uid": "finbank-prometheus"
           },
-          "expr": "sum by (finbank_result, finbank_reason) (increase(finbank_pix_automatic_executions_total{finbank_reason!=\"NONE\",deployment_environment_name=~\"$ambiente\"}[$__range]))",
+          "expr": "sum by (finbank_result, finbank_reason) (increase(finbank_pix_automatic_executions_total{finbank_reason!=\"NONE\",deployment_environment_name=~\"$ambiente\"}[$__range])) > 0",
           "legendFormat": "{{finbank_result}} {{finbank_reason}}",
           "range": false,
           "instant": true

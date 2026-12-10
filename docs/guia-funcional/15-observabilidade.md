@@ -50,7 +50,8 @@ Em **Dashboards**, na pasta **FinBank V2**, há dois painéis prontos. Eles não
 
 - Os dashboards **somam todas as turmas**. Não há dado por turma, cliente ou pagamento, nem valores em reais.
 - O resultado oficial está no extrato, no histórico e na reconciliação, não nos dashboards.
-- Cada série só aparece depois da primeira operação do tipo. Um painel vazio logo depois de subir é esperado.
+- **As contagens são estimativas**, calculadas a partir de medições enviadas a cada 15 segundos. Espere um minuto para ver uma ação nova. Nos primeiros 5 minutos depois de ligar o ambiente, e em números maiores, o painel pode diferir um pouco do extrato.
+- Os contadores principais começam em zero quando o ambiente liga. As barras por motivo e modalidade mostram só o que ocorreu no período.
 - **Sem dados não é zero.** Se a API ou o worker param de enviar por mais de 45 segundos, os painéis deles ficam *sem dados*, nunca 0% ou 100%.
 - **Não há meta.** A disponibilidade aparece como observada, sem limite colorido nem alerta. A meta depende de como o ambiente será operado, o que ainda não foi decidido.
 - A única variável é o ambiente.
