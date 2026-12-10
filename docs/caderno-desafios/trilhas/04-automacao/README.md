@@ -26,3 +26,5 @@ Os códigos foram conferidos no syllabus CTAL-TAE v2.0. O Caderno é uma referê
 - **CI é opcional.** Se usar, não dependa de serviços externos para rodar a aplicação: os testes rodam contra o ambiente local.
 
 Use o [registro de decisão](../../modelos/registro-de-decisao.md) para as decisões importantes de cada desafio.
+
+Depois desta trilha, veja as [trilhas avançadas](../../README.md#trilhas-avançadas).

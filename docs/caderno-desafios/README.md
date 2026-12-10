@@ -33,6 +33,13 @@ A trilha Automação acompanha os módulos A a C do syllabus CTAL-TAE v2.0 (ISTQ
 
 **Referência de estudo baseada no syllabus CTAL-TAE v2.0.** O Caderno não é material oficial nem credenciado pelo ISTQB ou pelo BSTQB, não reproduz o syllabus e não substitui a preparação para a certificação. Ele cita só os códigos dos objetivos, conferidos no syllabus v2.0; leia o objetivo de cada código no próprio syllabus.
 
+## Trilhas avançadas
+
+Para quem vem de qualquer um dos dois percursos. Cada trilha diz o que pede antes.
+
+7. [Observabilidade](trilhas/07-observabilidade/README.md): usar métricas, logs e traces para conferir, investigar e relatar. Pede Fundamentos e o [TF-05](trilhas/02-testes-funcionais/TF-05.md).
+8. [Qualidade avançada](trilhas/08-qualidade-avancada/README.md): acessibilidade, isolamento, concorrência e uma noção de carga. Pede a trilha [API](trilhas/03-api/README.md).
+
 ## Como fazer um desafio
 
 1. Leia o desafio inteiro antes de começar.
@@ -62,7 +69,7 @@ A trilha Automação acompanha os módulos A a C do syllabus CTAL-TAE v2.0 (ISTQ
 | **Intermediário** | Escolher e aplicar uma técnica de teste, justificando as escolhas. |
 | **Avançado** | Planejar sozinho, a partir de um objetivo, combinando técnicas. |
 
-Fundamentos é todo de nível iniciante. Testes funcionais começa no iniciante e vai ao intermediário. API vai do intermediário ao avançado. Automação é avançada. Refinamento é intermediário. Estratégia e riscos vai do intermediário ao avançado.
+Fundamentos é todo de nível iniciante. Testes funcionais começa no iniciante e vai ao intermediário. API vai do intermediário ao avançado. Automação é avançada. Refinamento é intermediário. Estratégia e riscos vai do intermediário ao avançado, e Observabilidade também. Qualidade avançada é avançada.
 
 ## Como usar a ajuda
 
@@ -92,3 +99,5 @@ Existe uma referência para facilitadores, usada em turmas acompanhadas. Ela nã
 - [História e critérios de aceite](modelos/historia-e-criterios.md)
 - [Matriz de riscos](modelos/matriz-de-riscos.md)
 - [Estratégia de teste](modelos/estrategia-de-teste.md)
+- [Relatório de incidente](modelos/relatorio-de-incidente.md)
+- [Relatório de carga](modelos/relatorio-de-carga.md)

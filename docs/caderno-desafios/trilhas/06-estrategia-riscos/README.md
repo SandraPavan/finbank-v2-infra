@@ -17,4 +17,4 @@ Os modelos desta trilha são a [matriz de riscos](../../modelos/matriz-de-riscos
 
 **Ao terminar a trilha**, você terá no portfólio uma matriz de riscos, uma estratégia de teste, um relatório de priorização com o risco residual e uma análise de regressão executada.
 
-Esta é a última trilha do percurso Engenharia de Qualidade. Se quiser seguir para a automação, veja o [percurso Engenharia de Automação](../../README.md#percurso-engenharia-de-automação).
+Esta é a última trilha do percurso Engenharia de Qualidade. Se quiser seguir para a automação, veja o [percurso Engenharia de Automação](../../README.md#percurso-engenharia-de-automação). Há também as [trilhas avançadas](../../README.md#trilhas-avançadas).
